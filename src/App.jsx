@@ -23,8 +23,8 @@ function BalloonCreature({type='dog',className='',color='pink',label}){
   <linearGradient id={'shine-'+idKey} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity=".95"/><stop offset=".35" stopColor="#fff" stopOpacity=".35"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
   <filter id={'shadow-'+idKey} x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
  </defs>;
- const tube=(d,w=23)=><g key={d}><path d={d} fill="none" stroke={p.dark} strokeWidth={w+5} strokeLinecap="round" strokeLinejoin="round" opacity=".3"/><path d={d} fill="none" stroke={'url(#latex-'+type+')'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"/><path d={d} fill="none" stroke={'url(#shine-'+type+')'} strokeWidth={Math.max(3,w*.16)} strokeLinecap="round" strokeLinejoin="round" opacity=".95"/></g>;
- const joint=(x,y,r=8)=><g key={x+'-'+y}><circle cx={x} cy={y} r={r+2} fill={p.dark} opacity=".7"/><circle cx={x} cy={y} r={r} fill={'url(#latex-'+type+')'}/><ellipse cx={x-r*.25} cy={y-r*.45} rx={r*.25} ry={r*.5} fill="#fff" opacity=".65"/></g>;
+ const tube=(d,w=23)=><g key={d}><path d={d} fill="none" stroke={p.dark} strokeWidth={w+5} strokeLinecap="round" strokeLinejoin="round" opacity=".3"/><path d={d} fill="none" stroke={'url(#latex-'+idKey+')'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"/><path d={d} fill="none" stroke={'url(#shine-'+idKey+')'} strokeWidth={Math.max(3,w*.16)} strokeLinecap="round" strokeLinejoin="round" opacity=".95"/></g>;
+ const joint=(x,y,r=8)=><g key={x+'-'+y}><circle cx={x} cy={y} r={r+2} fill={p.dark} opacity=".7"/><circle cx={x} cy={y} r={r} fill={'url(#latex-'+idKey+')'}/><ellipse cx={x-r*.25} cy={y-r*.45} rx={r*.25} ry={r*.5} fill="#fff" opacity=".65"/></g>;
  let art;
  if(type==='dog')art=<>
   <ellipse cx="170" cy="232" rx="105" ry="10" fill="#241333" opacity=".14" filter={'url(#shadow-'+type+')'}/>
