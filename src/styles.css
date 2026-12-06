@@ -68,3 +68,74 @@
 @keyframes pop-word{0%{scale:.3;opacity:0}35%{scale:1.18;opacity:1}100%{scale:1;opacity:0}}
 @media(max-width:760px){.balloon-garden{padding:60px 6vw}.balloon-garden-head{align-items:flex-start;flex-direction:column}.balloon-garden-head p{font-size:clamp(3.2rem,13vw,5rem)}.balloon-garden-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:unset;padding-top:35px}.balloon-garden-stage .balloon-creature{max-width:210px}.balloon-dog-hero{width:155px;right:1%;top:40%}.manifesto-dog{width:125px;right:0;top:0}}
 @media(prefers-reduced-motion:reduce){.balloon-creature,.creature-tail{animation:none!important}}
+
+/* Repair: balloon characters are floating sculptures, never image cards */
+.balloon-creature{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0;
+  color:inherit;
+  line-height:0;
+  overflow:visible;
+}
+.hero .balloon-dog-hero{
+  position:absolute!important;
+  display:block!important;
+  width:clamp(260px,25vw,390px)!important;
+  height:auto!important;
+  right:5%!important;
+  top:29%!important;
+  z-index:6!important;
+  transform:rotate(-5deg);
+}
+.hero .balloon-dog-hero svg{width:100%;height:auto;display:block}
+.manifesto .manifesto-dog{display:none!important}
+.balloon-garden{
+  display:block!important;
+  position:relative;
+  min-height:560px;
+  padding:78px 7vw 70px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.balloon-garden-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  position:relative;
+  z-index:2;
+}
+.balloon-garden-head p{margin:24px 0 0;line-height:.84}
+.balloon-garden-stage{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  gap:2vw;
+  min-height:340px;
+  padding-top:28px;
+  position:relative;
+  z-index:2;
+}
+.balloon-garden-stage .balloon-creature{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:270px;
+  min-width:0;
+  justify-self:center;
+}
+.balloon-garden-stage svg{width:100%;height:auto}
+@media(max-width:760px){
+ .hero .balloon-dog-hero{width:clamp(145px,34vw,210px)!important;right:1%!important;top:39%!important}
+ .balloon-garden{min-height:unset;padding:58px 6vw}
+ .balloon-garden-head{align-items:flex-start;flex-direction:column}
+ .balloon-garden-stage{grid-template-columns:repeat(2,minmax(0,1fr));min-height:unset;gap:12px;padding-top:28px}
+ .balloon-garden-stage .balloon-creature{max-width:210px}
+}
