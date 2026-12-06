@@ -139,3 +139,59 @@
  .balloon-garden-stage{grid-template-columns:repeat(2,minmax(0,1fr));min-height:unset;gap:12px;padding-top:28px}
  .balloon-garden-stage .balloon-creature{max-width:210px}
 }
+
+/* Hero breathing room + scattered viewport-pinned balloon toys */
+.hero .balloon-dog-hero{
+  right:3.5%!important;
+  top:auto!important;
+  bottom:17%!important;
+  width:clamp(155px,16vw,245px)!important;
+  z-index:4!important;
+  transform:rotate(7deg);
+}
+.hero-title-wrap{width:100%;max-width:100%;position:relative;z-index:2}
+.hero-title{max-width:100%;position:relative;z-index:2}
+.hero-bottom{position:relative;z-index:5}
+.floating-balloon-layer{
+  position:fixed;
+  inset:78px 0 0;
+  z-index:24;
+  pointer-events:none;
+  overflow:hidden;
+}
+.floating-balloon-layer .balloon-creature{
+  position:absolute!important;
+  pointer-events:auto;
+  width:clamp(64px,7vw,112px)!important;
+  max-width:none!important;
+  height:auto!important;
+  filter:drop-shadow(0 9px 8px rgba(36,19,51,.17));
+}
+.float-flower{top:3%;left:1.5%;rotate:-13deg;animation:corner-float-a 8s ease-in-out infinite}
+.float-giraffe{top:1%;right:1.8%;width:clamp(82px,8vw,132px)!important;rotate:9deg;animation:corner-float-b 9s ease-in-out infinite}
+.float-dog{bottom:5%;left:2.5%;width:clamp(75px,8vw,122px)!important;rotate:7deg;animation:corner-float-c 10s ease-in-out infinite}
+.float-sword{bottom:4%;right:2%;rotate:-16deg;animation:corner-float-d 7.5s ease-in-out infinite}
+.floating-balloon-layer .balloon-creature:hover{z-index:2;scale:1.12}
+@keyframes corner-float-a{0%,100%{translate:0 0;rotate:-13deg}50%{translate:8px 15px;rotate:-4deg}}
+@keyframes corner-float-b{0%,100%{translate:0 0;rotate:9deg}50%{translate:-10px 17px;rotate:16deg}}
+@keyframes corner-float-c{0%,100%{translate:0 0;rotate:7deg}50%{translate:10px -12px;rotate:-2deg}}
+@keyframes corner-float-d{0%,100%{translate:0 0;rotate:-16deg}50%{translate:-9px -15px;rotate:-7deg}}
+@media(max-width:900px){
+ .hero .balloon-dog-hero{right:2%!important;bottom:15%!important;width:clamp(130px,21vw,185px)!important}
+ .floating-balloon-layer{inset:66px 0 0}
+ .floating-balloon-layer .balloon-creature{width:66px!important}
+ .float-giraffe{width:78px!important}
+}
+@media(max-width:650px){
+ .hero .balloon-dog-hero{right:0!important;bottom:18%!important;width:118px!important;opacity:1!important}
+ .floating-balloon-layer{inset:58px 0 0}
+ .floating-balloon-layer .balloon-creature{width:48px!important}
+ .float-giraffe{width:58px!important}
+ .float-flower{top:2%;left:-1%}
+ .float-giraffe{top:2%;right:-1%}
+ .float-dog{bottom:7%;left:-1%}
+ .float-sword{bottom:7%;right:-1%}
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-balloon-layer .balloon-creature{animation:none!important}
+}
