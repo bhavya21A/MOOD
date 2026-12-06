@@ -14,3 +14,21 @@
 @keyframes dog-tail-wag{0%,100%{rotate:-7deg}50%{rotate:12deg}}
 @keyframes dog-pop{0%{scale:.2;opacity:0}45%{scale:1.25;opacity:1}100%{scale:1;opacity:0}}
 @media(max-width:700px){.balloon-dog-hero{width:155px;right:1%;top:18%;opacity:.95}.manifesto-dog{width:125px;right:0;top:0}.dog-caption{font-size:6px}}
+
+/* Hero cleanup and chunkier twisted-latex tubes */
+.hero{overflow:hidden}
+.hero-title-wrap{margin:auto 0}
+.hero-title{position:relative;z-index:2}
+.hero-sticker{position:absolute;right:4.5%;top:7%;z-index:7;width:106px;height:106px}
+.hero-sticker strong{font-size:16px}
+.hero .balloon-dog-hero{right:4.5%;top:31%;width:clamp(215px,27vw,390px);z-index:6}
+.balloon-dog svg g[stroke-linecap="round"] path{stroke-width:calc(1em)}
+.balloon-dog-hero .dog-caption{display:none}
+.balloon-dog-hero svg g[fill="none"] path{stroke-width:34px}
+.balloon-dog-hero svg g[fill="none"] path:nth-child(2),
+.balloon-dog-hero svg g[fill="none"] path:nth-child(3){stroke-width:32px}
+.balloon-dog-hero svg g[fill="none"] path:nth-child(4){stroke-width:35px}
+.balloon-dog-hero svg g[fill="none"] path:nth-child(n+5){stroke-width:31px}
+.balloon-dog-hero svg g[fill="none"] path{filter:drop-shadow(0 2px 1px rgba(80,0,45,.2))}
+@media(max-width:900px){.hero-sticker{right:4%;top:5%;width:88px;height:88px}.hero .balloon-dog-hero{right:1%;top:37%;width:210px}}
+@media(max-width:650px){.hero-sticker{right:5%;top:5%;width:76px;height:76px}.hero .balloon-dog-hero{right:0;top:40%;width:155px}}
