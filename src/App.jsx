@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'lucide-react';
 
 const projects = [
