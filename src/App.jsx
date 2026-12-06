@@ -14,9 +14,49 @@ const services = [
   ['04', 'Wild cards', 'The wonderfully weird things we haven’t named yet.']
 ];
 
-function Balloon({ className = '', label = 'Pop me' }) {
+function BalloonDog({ className = '' }) {
   const [popped, setPopped] = useState(false);
-  return <button aria-label={popped ? 'Balloon popped' : label} className={`balloon ${className} ${popped ? 'popped' : ''}`} onClick={() => setPopped(true)} onAnimationEnd={() => {}}>{!popped && <><span className="balloon-shine" /><span className="balloon-knot" /></>}{popped && <span className="pop-word">POP!</span>}</button>;
+  return <button className={`balloon-dog ${className} ${popped ? 'dog-popped' : ''}`} aria-label={popped ? 'Balloon dog popped' : 'Make the balloon dog pop'} onClick={() => { setPopped(true); window.setTimeout(() => setPopped(false), 850); }}>
+    {!popped ? <svg viewBox="0 0 360 270" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="foilPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff1f8"/><stop offset=".18" stopColor="#ff9acb"/><stop offset=".48" stopColor="#f32991"/><stop offset=".78" stopColor="#a90061"/><stop offset="1" stopColor="#ffb2dc"/></linearGradient>
+        <linearGradient id="foilHighlight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity=".95"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+        <filter id="foilShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+      </defs>
+      <ellipse cx="178" cy="224" rx="112" ry="13" fill="#241333" opacity=".16" filter="url(#foilShadow)"/>
+      <g className="dog-tail">
+        <path d="M77 143 C47 129 38 105 52 83 C64 65 83 69 84 86" fill="none" stroke="url(#foilPink)" strokeWidth="25" strokeLinecap="round"/>
+        <path d="M77 143 C47 129 38 105 52 83" fill="none" stroke="url(#foilHighlight)" strokeWidth="4" strokeLinecap="round" opacity=".75"/>
+        <path d="M84 86 Q91 74 101 82" fill="none" stroke="#a90061" strokeWidth="3" strokeLinecap="round"/>
+      </g>
+      <g fill="none" stroke="url(#foilPink)" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M88 145 C111 121 150 121 181 139" strokeWidth="31"/>
+        <path d="M104 159 C97 184 91 203 83 216" strokeWidth="24"/>
+        <path d="M158 159 C164 183 168 201 177 216" strokeWidth="24"/>
+        <path d="M184 140 C206 130 218 109 222 85" strokeWidth="27"/>
+        <path d="M220 88 C204 62 211 36 232 32 C252 29 264 52 254 72" strokeWidth="24"/>
+        <path d="M248 83 C270 70 293 77 300 91 C307 107 288 117 268 110" strokeWidth="23"/>
+        <path d="M233 44 C249 26 271 34 272 53 C274 70 260 80 249 82" strokeWidth="20"/>
+      </g>
+      <g fill="none" stroke="url(#foilHighlight)" strokeLinecap="round" opacity=".85">
+        <path d="M101 135 C126 119 151 126 171 139" strokeWidth="4"/>
+        <path d="M111 169 L95 207" strokeWidth="3"/>
+        <path d="M165 171 L177 205" strokeWidth="3"/>
+        <path d="M197 132 Q218 111 220 91" strokeWidth="3"/>
+        <path d="M224 45 Q230 32 243 34" strokeWidth="3"/>
+        <path d="M266 88 Q286 82 293 96" strokeWidth="3"/>
+      </g>
+      <g fill="url(#foilPink)" stroke="#a90061" strokeWidth="2">
+        <circle cx="88" cy="145" r="12"/><circle cx="181" cy="139" r="13"/><circle cx="220" cy="85" r="12"/>
+        <circle cx="252" cy="77" r="11"/><circle cx="267" cy="110" r="9"/>
+        <path d="M77 216 l12 0 -5 12 -9 -4z"/><path d="M171 216 l12 0 3 10 -11 3z"/>
+      </g>
+      <circle cx="286" cy="93" r="3.5" fill="#241333"/><path d="M294 104 q-7 6 -13 0" fill="none" stroke="#a90061" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M226 33 q-8 -9 -15 -4" fill="none" stroke="#a90061" strokeWidth="3" strokeLinecap="round"/>
+      <path d="M82 225 q-4 10 5 12" fill="none" stroke="#a90061" strokeWidth="2"/>
+    </svg> : <span className="dog-pop-burst">POP!</span>}
+    <span className="dog-caption">TAP TO POP</span>
+  </button>;
 }
 
 function Brochure() {
@@ -99,7 +139,7 @@ function App() {
           <div className="hero-coordinate mono">26° / 80°<br/>GOOD VIBRATIONS</div>
         </div>
         <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
-        <Balloon className="balloon-one"/><Balloon className="balloon-two"/><Balloon className="balloon-three"/>
+        <BalloonDog className="balloon-dog-hero"/>
         <div className="hero-spark spark-one">✳</div><div className="hero-spark spark-two">✦</div>
       </section>
 
@@ -143,7 +183,7 @@ function App() {
         <div className="manifesto-top mono"><span>A FRIENDLY REMINDER</span><span>KEEP IT INTERESTING ✳</span></div>
         <p>Less same-same.<br/>More <em>something else.</em></p>
         <div className="manifesto-bottom"><span>MAKE ROOM FOR THE UNEXPECTED.</span><span>THAT'S WHERE THE GOOD STUFF LIVES ↗</span></div>
-        <Balloon className="manifesto-balloon"/>
+        <BalloonDog className="manifesto-dog"/>
       </section>
 
       <section className="contact section-pad" id="contact">
