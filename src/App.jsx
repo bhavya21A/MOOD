@@ -14,50 +14,62 @@ const services = [
   ['04', 'Wild cards', 'The wonderfully weird things we haven’t named yet.']
 ];
 
-function BalloonDog({ className = '' }) {
-  const [popped, setPopped] = useState(false);
-  return <button className={`balloon-dog ${className} ${popped ? 'dog-popped' : ''}`} aria-label={popped ? 'Balloon dog popped' : 'Make the balloon dog pop'} onClick={() => { setPopped(true); window.setTimeout(() => setPopped(false), 850); }}>
-    {!popped ? <svg viewBox="0 0 360 270" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="foilPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff1f8"/><stop offset=".18" stopColor="#ff9acb"/><stop offset=".48" stopColor="#f32991"/><stop offset=".78" stopColor="#a90061"/><stop offset="1" stopColor="#ffb2dc"/></linearGradient>
-        <linearGradient id="foilHighlight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity=".95"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
-        <filter id="foilShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
-      </defs>
-      <ellipse cx="178" cy="224" rx="112" ry="13" fill="#241333" opacity=".16" filter="url(#foilShadow)"/>
-      <g className="dog-tail">
-        <path d="M77 143 C47 129 38 105 52 83 C64 65 83 69 84 86" fill="none" stroke="url(#foilPink)" strokeWidth="25" strokeLinecap="round"/>
-        <path d="M77 143 C47 129 38 105 52 83" fill="none" stroke="url(#foilHighlight)" strokeWidth="4" strokeLinecap="round" opacity=".75"/>
-        <path d="M84 86 Q91 74 101 82" fill="none" stroke="#a90061" strokeWidth="3" strokeLinecap="round"/>
-      </g>
-      <g fill="none" stroke="url(#foilPink)" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M88 145 C111 121 150 121 181 139" strokeWidth="31"/>
-        <path d="M104 159 C97 184 91 203 83 216" strokeWidth="24"/>
-        <path d="M158 159 C164 183 168 201 177 216" strokeWidth="24"/>
-        <path d="M184 140 C206 130 218 109 222 85" strokeWidth="27"/>
-        <path d="M220 88 C204 62 211 36 232 32 C252 29 264 52 254 72" strokeWidth="24"/>
-        <path d="M248 83 C270 70 293 77 300 91 C307 107 288 117 268 110" strokeWidth="23"/>
-        <path d="M233 44 C249 26 271 34 272 53 C274 70 260 80 249 82" strokeWidth="20"/>
-      </g>
-      <g fill="none" stroke="url(#foilHighlight)" strokeLinecap="round" opacity=".85">
-        <path d="M101 135 C126 119 151 126 171 139" strokeWidth="4"/>
-        <path d="M111 169 L95 207" strokeWidth="3"/>
-        <path d="M165 171 L177 205" strokeWidth="3"/>
-        <path d="M197 132 Q218 111 220 91" strokeWidth="3"/>
-        <path d="M224 45 Q230 32 243 34" strokeWidth="3"/>
-        <path d="M266 88 Q286 82 293 96" strokeWidth="3"/>
-      </g>
-      <g fill="url(#foilPink)" stroke="#a90061" strokeWidth="2">
-        <circle cx="88" cy="145" r="12"/><circle cx="181" cy="139" r="13"/><circle cx="220" cy="85" r="12"/>
-        <circle cx="252" cy="77" r="11"/><circle cx="267" cy="110" r="9"/>
-        <path d="M77 216 l12 0 -5 12 -9 -4z"/><path d="M171 216 l12 0 3 10 -11 3z"/>
-      </g>
-      <circle cx="286" cy="93" r="3.5" fill="#241333"/><path d="M294 104 q-7 6 -13 0" fill="none" stroke="#a90061" strokeWidth="2" strokeLinecap="round"/>
-      <path d="M226 33 q-8 -9 -15 -4" fill="none" stroke="#a90061" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M82 225 q-4 10 5 12" fill="none" stroke="#a90061" strokeWidth="2"/>
-    </svg> : <span className="dog-pop-burst">POP!</span>}
-  </button>;
+const balloonPalette={pink:{base:'#f52a91',dark:'#85004c',light:'#ffd5eb',mid:'#ff82c3'},yellow:{base:'#ffc928',dark:'#a75a00',light:'#fff5b8',mid:'#ffdf68'},lilac:{base:'#9060ff',dark:'#4020a8',light:'#e3d5ff',mid:'#b99aff'},aqua:{base:'#13c9c2',dark:'#006b75',light:'#c9fffb',mid:'#72eee1'}};
+function BalloonCreature({type='dog',className='',color='pink',label}){
+ const [popped,setPopped]=useState(false);const [burst,setBurst]=useState(0);const p=balloonPalette[color];
+ const pop=()=>{if(popped)return;setPopped(true);setBurst(v=>v+1);window.setTimeout(()=>setPopped(false),720);};
+ const defs=<defs>
+  <linearGradient id={'latex-'+type} x1="0" y1="0" x2="1" y2="1"><stop stopColor={p.light}/><stop offset=".16" stopColor={p.mid}/><stop offset=".43" stopColor={p.base}/><stop offset=".72" stopColor={p.dark}/><stop offset="1" stopColor={p.mid}/></linearGradient>
+  <linearGradient id={'shine-'+type} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity=".95"/><stop offset=".35" stopColor="#fff" stopOpacity=".35"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+  <filter id={'shadow-'+type} x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>;
+ const tube=(d,w=23)=><g key={d}><path d={d} fill="none" stroke={p.dark} strokeWidth={w+5} strokeLinecap="round" strokeLinejoin="round" opacity=".3"/><path d={d} fill="none" stroke={'url(#latex-'+type+')'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"/><path d={d} fill="none" stroke={'url(#shine-'+type+')'} strokeWidth={Math.max(3,w*.16)} strokeLinecap="round" strokeLinejoin="round" opacity=".95"/></g>;
+ const joint=(x,y,r=8)=><g key={x+'-'+y}><circle cx={x} cy={y} r={r+2} fill={p.dark} opacity=".7"/><circle cx={x} cy={y} r={r} fill={'url(#latex-'+type+')'}/><ellipse cx={x-r*.25} cy={y-r*.45} rx={r*.25} ry={r*.5} fill="#fff" opacity=".65"/></g>;
+ let art;
+ if(type==='dog')art=<>
+  <ellipse cx="170" cy="232" rx="105" ry="10" fill="#241333" opacity=".14" filter={'url(#shadow-'+type+')'}/>
+  <g className="creature-tail">{tube("M83 151 C49 142 43 115 55 91 Q65 70 82 83",24)}</g>
+  {tube("M88 151 C111 128 151 128 183 146",34)}{tube("M111 163 Q101 190 87 218",25)}{tube("M158 165 Q164 190 178 218",25)}{tube("M183 146 Q211 137 222 105",28)}
+  {tube("M221 104 Q200 75 216 51 Q230 30 252 43 Q270 54 255 81",25)}{tube("M252 81 Q282 69 299 89 Q311 105 291 117 Q278 124 264 113",23)}{tube("M232 46 Q244 20 264 31 Q282 41 270 63 Q264 74 251 82",22)}
+  {[[88,151,10],[183,146,11],[222,105,9],[255,81,9],[264,113,8],[87,218,7],[178,218,7]].map(v=>joint(...v))}
+  <circle cx="289" cy="96" r="3.4" fill={p.dark}/><path d="M296 108q-7 5-13 0" fill="none" stroke={p.dark} strokeWidth="2" strokeLinecap="round"/>
+ </>;
+ if(type==='giraffe')art=<>
+  <ellipse cx="174" cy="235" rx="86" ry="9" fill="#241333" opacity=".13" filter={'url(#shadow-'+type+')'}/>
+  {tube("M91 174 Q124 151 161 169 Q185 182 205 166",34)}{tube("M112 183 Q103 207 96 222",23)}{tube("M177 181 Q187 203 195 222",23)}
+  {tube("M204 166 Q220 129 219 88 Q217 61 232 47",27)}{tube("M232 47 Q214 32 219 19 Q224 7 238 18 Q251 4 261 17 Q268 31 250 45",20)}
+  {tube("M232 46 Q243 34 253 43",17)}{tube("M250 46 Q275 41 286 58 Q292 73 274 82",19)}{tube("M91 174 Q68 160 66 138 Q66 122 78 116",20)}
+  {[[91,174,10],[161,169,10],[205,166,10],[219,88,9],[232,47,8],[250,46,8],[274,82,7],[96,222,7],[195,222,7]].map(v=>joint(...v))}
+  <circle cx="278" cy="59" r="3" fill={p.dark}/><g fill={p.dark} opacity=".65"><circle cx="130" cy="157" r="5"/><circle cx="151" cy="181" r="4"/><circle cx="187" cy="158" r="5"/><circle cx="220" cy="122" r="4"/></g>
+ </>;
+ if(type==='flower')art=<>
+  <ellipse cx="170" cy="231" rx="64" ry="8" fill="#241333" opacity=".12" filter={'url(#shadow-'+type+')'}/>
+  {tube("M170 145 Q174 178 169 213",18)}{tube("M169 187 Q142 171 128 183",14)}{tube("M169 187 Q197 170 211 182",14)}
+  {tube("M170 145 C143 130 118 116 128 91 C137 69 162 80 170 111 C178 80 203 69 213 91 C224 116 198 132 170 145",22)}
+  {tube("M170 145 C146 163 119 153 124 131 C129 112 151 117 170 145",20)}{tube("M170 145 C194 163 221 153 216 131 C211 112 189 117 170 145",20)}
+  {[[170,145,13],[128,91,8],[213,91,8],[124,131,8],[216,131,8],[169,213,6]].map(v=>joint(...v))}
+  <circle cx="170" cy="145" r="10" fill="#ffe45e" stroke={p.dark} strokeWidth="3"/>
+ </>;
+ if(type==='sword')art=<>
+  <ellipse cx="170" cy="232" rx="55" ry="8" fill="#241333" opacity=".12" filter={'url(#shadow-'+type+')'}/>
+  {tube("M170 205 Q165 161 170 116 Q174 73 170 35",25)}{tube("M170 125 Q136 102 111 84 Q95 72 105 61 Q117 50 132 67 Q153 91 170 96",20)}
+  {tube("M170 125 Q204 102 229 84 Q245 72 235 61 Q223 50 208 67 Q187 91 170 96",20)}{tube("M170 205 Q145 218 151 232 Q158 245 170 231 Q182 245 189 232 Q195 218 170 205",18)}
+  {[[170,125,10],[170,205,9],[105,61,7],[235,61,7],[170,35,8]].map(v=>joint(...v))}
+ </>;
+ return <button type="button" className={'balloon-creature creature-'+type+' '+className+(popped?' creature-popped':'')} onClick={pop} aria-label={label||('Pop the balloon '+type)} key={burst}>
+  {!popped?<svg viewBox="0 0 340 255" aria-hidden="true">{defs}{art}</svg>:<span className="creature-pop">POP!</span>}
+ </button>;
 }
-
+function BalloonDog({className=''}){return <BalloonCreature type="dog" className={className} color="pink" label="Pop the pink balloon dog"/>;}
+function BalloonGarden(){return <section className="balloon-garden" aria-label="MOOD balloon menagerie">
+ <div className="balloon-garden-head"><span className="mono tiny">A LITTLE EXTRA AIR</span><p>Twist it.<br/><em>Make it weird.</em></p><span className="mono tiny">PICK ONE. GIVE IT A TAP.</span></div>
+ <div className="balloon-garden-stage">
+  <BalloonCreature type="giraffe" color="yellow" className="garden-giraffe" label="Pop the yellow balloon giraffe"/>
+  <BalloonCreature type="flower" color="pink" className="garden-flower" label="Pop the pink balloon flower"/>
+  <BalloonCreature type="sword" color="aqua" className="garden-sword" label="Pop the aqua balloon sword"/>
+  <BalloonCreature type="dog" color="lilac" className="garden-dog" label="Pop the lilac balloon dog"/>
+ </div>
+</section>;}
 function Brochure() {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -184,6 +196,8 @@ function App() {
         <div className="manifesto-bottom"><span>MAKE ROOM FOR THE UNEXPECTED.</span><span>THAT'S WHERE THE GOOD STUFF LIVES ↗</span></div>
         <BalloonDog className="manifesto-dog"/>
       </section>
+
+      <BalloonGarden/>
 
       <section className="contact section-pad" id="contact">
         <div className="section-kicker mono"><span>05 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
