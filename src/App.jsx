@@ -55,7 +55,6 @@ function BalloonDog({ className = '' }) {
       <path d="M226 33 q-8 -9 -15 -4" fill="none" stroke="#a90061" strokeWidth="3" strokeLinecap="round"/>
       <path d="M82 225 q-4 10 5 12" fill="none" stroke="#a90061" strokeWidth="2"/>
     </svg> : <span className="dog-pop-burst">POP!</span>}
-    <span className="dog-caption">TAP TO POP</span>
   </button>;
 }
 
@@ -127,12 +126,12 @@ function App() {
 
     <main id="top">
       <section className="hero">
-        <div className="hero-topline mono"><span>GOOD IDEAS. GOOD ENERGY.</span><span>INDEPENDENT BY NATURE — EVERYWHERE BY DESIGN</span></div>
+        
         <div className="hero-title-wrap">
-          <div className="hero-side-note mono">A CREATIVE<br/>STUDIO WITH<br/>A POINT OF VIEW <Asterisk size={20}/></div>
+          
           <h1 className="hero-title"><span className="title-line">MAKE SOME</span><span className="title-line title-second"><em>MOOD</em><span className="registered">®</span><span className="title-period">.</span></span></h1>
-          <div className="hero-sticker"><span>IDEAS</span><strong>WITH<br/>FEELING</strong><i>↘</i></div>
         </div>
+        <div className="hero-sticker"><span>IDEAS</span><strong>WITH<br/>FEELING</strong><i>↘</i></div>
         <div className="hero-bottom">
           <p>We turn curious thoughts into<br/><em>things worth feeling.</em></p>
           <a className="round-link" href="#about"><ArrowDown size={20}/><span>SCROLL A LITTLE</span></a>
