@@ -61,15 +61,7 @@ function BalloonCreature({type='dog',className='',color='pink',label}){
  </button>;
 }
 function BalloonDog({className=''}){return <BalloonCreature type="dog" className={className} color="pink" label="Pop the pink balloon dog"/>;}
-function BalloonGarden(){return <section className="balloon-garden" aria-label="MOOD balloon menagerie">
- <div className="balloon-garden-head"><span className="mono tiny">A LITTLE EXTRA AIR</span><p>Twist it.<br/><em>Make it weird.</em></p><span className="mono tiny">PICK ONE. GIVE IT A TAP.</span></div>
- <div className="balloon-garden-stage">
-  <BalloonCreature type="giraffe" color="yellow" className="garden-giraffe" label="Pop the yellow balloon giraffe"/>
-  <BalloonCreature type="flower" color="pink" className="garden-flower" label="Pop the pink balloon flower"/>
-  <BalloonCreature type="sword" color="aqua" className="garden-sword" label="Pop the aqua balloon sword"/>
-  <BalloonCreature type="dog" color="lilac" className="garden-dog" label="Pop the lilac balloon dog"/>
- </div>
-</section>;}
+
 function Brochure() {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -201,8 +193,6 @@ function App() {
         <p>Less same-same.<br/>More <em>something else.</em></p>
         <div className="manifesto-bottom"><span>MAKE ROOM FOR THE UNEXPECTED.</span><span>THAT'S WHERE THE GOOD STUFF LIVES ↗</span></div>
       </section>
-
-      <BalloonGarden/>
 
       <section className="contact section-pad" id="contact">
         <div className="section-kicker mono"><span>05 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
