@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useId } from 'react';
 import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'lucide-react';
 
 const projects = [
@@ -16,7 +16,7 @@ const services = [
 
 const balloonPalette={pink:{base:'#f52a91',dark:'#85004c',light:'#ffd5eb',mid:'#ff82c3'},yellow:{base:'#ffc928',dark:'#a75a00',light:'#fff5b8',mid:'#ffdf68'},lilac:{base:'#9060ff',dark:'#4020a8',light:'#e3d5ff',mid:'#b99aff'},aqua:{base:'#13c9c2',dark:'#006b75',light:'#c9fffb',mid:'#72eee1'}};
 function BalloonCreature({type='dog',className='',color='pink',label}){
- const [popped,setPopped]=useState(false);const [burst,setBurst]=useState(0);const p=balloonPalette[color];const idKey=type+'-'+color;
+ const [popped,setPopped]=useState(false);const [burst,setBurst]=useState(0);const p=balloonPalette[color];const reactId=useId();const idKey=type+'-'+color+'-'+reactId.replace(/:/g,'');
  const pop=()=>{if(popped)return;setPopped(true);setBurst(v=>v+1);window.setTimeout(()=>setPopped(false),720);};
  const defs=<defs>
   <linearGradient id={'latex-'+idKey} x1="0" y1="0" x2="1" y2="1"><stop stopColor={p.light}/><stop offset=".16" stopColor={p.mid}/><stop offset=".43" stopColor={p.base}/><stop offset=".72" stopColor={p.dark}/><stop offset="1" stopColor={p.mid}/></linearGradient>
