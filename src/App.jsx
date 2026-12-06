@@ -16,12 +16,12 @@ const services = [
 
 const balloonPalette={pink:{base:'#f52a91',dark:'#85004c',light:'#ffd5eb',mid:'#ff82c3'},yellow:{base:'#ffc928',dark:'#a75a00',light:'#fff5b8',mid:'#ffdf68'},lilac:{base:'#9060ff',dark:'#4020a8',light:'#e3d5ff',mid:'#b99aff'},aqua:{base:'#13c9c2',dark:'#006b75',light:'#c9fffb',mid:'#72eee1'}};
 function BalloonCreature({type='dog',className='',color='pink',label}){
- const [popped,setPopped]=useState(false);const [burst,setBurst]=useState(0);const p=balloonPalette[color];
+ const [popped,setPopped]=useState(false);const [burst,setBurst]=useState(0);const p=balloonPalette[color];const idKey=type+'-'+color;
  const pop=()=>{if(popped)return;setPopped(true);setBurst(v=>v+1);window.setTimeout(()=>setPopped(false),720);};
  const defs=<defs>
-  <linearGradient id={'latex-'+type} x1="0" y1="0" x2="1" y2="1"><stop stopColor={p.light}/><stop offset=".16" stopColor={p.mid}/><stop offset=".43" stopColor={p.base}/><stop offset=".72" stopColor={p.dark}/><stop offset="1" stopColor={p.mid}/></linearGradient>
-  <linearGradient id={'shine-'+type} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity=".95"/><stop offset=".35" stopColor="#fff" stopOpacity=".35"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
-  <filter id={'shadow-'+type} x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <linearGradient id={'latex-'+idKey} x1="0" y1="0" x2="1" y2="1"><stop stopColor={p.light}/><stop offset=".16" stopColor={p.mid}/><stop offset=".43" stopColor={p.base}/><stop offset=".72" stopColor={p.dark}/><stop offset="1" stopColor={p.mid}/></linearGradient>
+  <linearGradient id={'shine-'+idKey} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity=".95"/><stop offset=".35" stopColor="#fff" stopOpacity=".35"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+  <filter id={'shadow-'+idKey} x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
  </defs>;
  const tube=(d,w=23)=><g key={d}><path d={d} fill="none" stroke={p.dark} strokeWidth={w+5} strokeLinecap="round" strokeLinejoin="round" opacity=".3"/><path d={d} fill="none" stroke={'url(#latex-'+type+')'} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"/><path d={d} fill="none" stroke={'url(#shine-'+type+')'} strokeWidth={Math.max(3,w*.16)} strokeLinecap="round" strokeLinejoin="round" opacity=".95"/></g>;
  const joint=(x,y,r=8)=><g key={x+'-'+y}><circle cx={x} cy={y} r={r+2} fill={p.dark} opacity=".7"/><circle cx={x} cy={y} r={r} fill={'url(#latex-'+type+')'}/><ellipse cx={x-r*.25} cy={y-r*.45} rx={r*.25} ry={r*.5} fill="#fff" opacity=".65"/></g>;
