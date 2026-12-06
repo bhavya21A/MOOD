@@ -127,6 +127,12 @@ function App() {
   const closeMenu = () => setMenuOpen(false);
   return <div className="site-shell">
     <div className="grain" />
+    <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
+      <BalloonCreature type="flower" color="pink" className="float-flower" label="Pop the floating pink balloon flower"/>
+      <BalloonCreature type="giraffe" color="yellow" className="float-giraffe" label="Pop the floating yellow balloon giraffe"/>
+      <BalloonCreature type="dog" color="lilac" className="float-dog" label="Pop the floating lilac balloon dog"/>
+      <BalloonCreature type="sword" color="aqua" className="float-sword" label="Pop the floating aqua balloon twist"/>
+    </div>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
