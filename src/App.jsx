@@ -194,7 +194,6 @@ function App() {
         <div className="manifesto-top mono"><span>A FRIENDLY REMINDER</span><span>KEEP IT INTERESTING ✳</span></div>
         <p>Less same-same.<br/>More <em>something else.</em></p>
         <div className="manifesto-bottom"><span>MAKE ROOM FOR THE UNEXPECTED.</span><span>THAT'S WHERE THE GOOD STUFF LIVES ↗</span></div>
-        <BalloonDog className="manifesto-dog"/>
       </section>
 
       <BalloonGarden/>
