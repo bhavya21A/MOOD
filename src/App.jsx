@@ -169,6 +169,44 @@ function DitherBurst(){
   return <canvas ref={canvasRef} className="dither-canvas" aria-hidden="true"/>;
 }
 
+
+const processSteps=[
+ {n:'01',title:'Find the feeling',label:'LISTEN + DISCOVER',copy:'We start with the why. The people, the problem, the odd little detail that makes the idea worth chasing.',mark:'?',tone:'process-lilac'},
+ {n:'02',title:'Make a little mess',label:'EXPLORE + IMAGINE',copy:'Sketches, references, wild directions and happy accidents. We explore before we settle.',mark:'✳',tone:'process-lime'},
+ {n:'03',title:'Give it a shape',label:'DESIGN + DEFINE',copy:'The strongest idea gets a clear voice, a visual world and details that all belong together.',mark:'◈',tone:'process-pink'},
+ {n:'04',title:'Bring it to life',label:'BUILD + PLAY',copy:'We turn the thinking into something real: a brand, a website or an experience people can actually use.',mark:'↗',tone:'process-coral'}
+];
+const moodFriends=[
+ {name:'GLOOP',role:'THE IDEA SPARK',line:'Has twelve ideas before breakfast. At least three are surprisingly good.',color:'lime',face:'✳'},
+ {name:'MISO',role:'THE DETAIL DETECTIVE',line:'Notices the tiny things. The spacing, the rhythm, the one pixel that feels off.',color:'pink',face:'☻'},
+ {name:'BEEP',role:'THE HAPPY ACCIDENT',line:'Likes pushing buttons, testing the strange option and seeing what happens.',color:'lilac',face:'◉'}
+];
+function MoodUniverse(){
+ const [active,setActive]=useState(0);
+ const friend=moodFriends[active];
+ return <section className="universe section-pad" id="universe">
+  <div className="section-kicker mono"><span>06 / THE MOOD UNIVERSE</span><span>ODD LITTLE THINGS LIVE HERE <Asterisk size={16}/></span></div>
+  <div className="universe-heading"><h2>Meet the<br/><em>mood-makers.</em></h2><p>A tiny cast of curious characters<br/>from our very own creative corner.</p></div>
+  <div className="universe-stage">
+   <div className="universe-character" aria-live="polite">
+    <div className={`universe-orbit orbit-${active}`}><span className="universe-spark universe-spark-one">✳</span><span className="universe-spark universe-spark-two">✦</span>
+     <div className={`universe-creature creature-${friend.color}`}><span className="creature-eyes">••</span><span className="creature-smile">⌣</span><span className="creature-feet">⌁　⌁</span></div>
+    </div>
+   </div>
+   <div className="universe-info">
+    <span className="mono tiny">{friend.role}</span>
+    <h3>{friend.name}<span>®</span></h3>
+    <p>{friend.line}</p>
+    <div className="universe-picker" aria-label="Choose a MOOD character">
+     {moodFriends.map((item,index)=><button key={item.name} className={active===index?'active':''} onClick={()=>setActive(index)} aria-pressed={active===index}><span>{String(index+1).padStart(2,'0')}</span>{item.name}<i>{item.face}</i></button>)}
+    </div>
+    <span className="mono tiny universe-footnote">ORIGINAL CHARACTERS. UNNECESSARILY BIG PERSONALITIES.</span>
+   </div>
+  </div>
+  <div className="universe-bottom mono"><span>NO LORE TO MEMORISE. JUST GOOD ENERGY.</span><span>MORE STRANGE THINGS SOON ↗</span></div>
+ </section>;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -194,7 +232,7 @@ function App() {
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>WHAT WE DO</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
+        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>WHAT WE DO</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
@@ -255,14 +293,27 @@ function App() {
         <div className="service-list">{services.map(([n, title, desc]) => <details className="service-item" key={n}><summary><span className="mono tiny">{n}</span><h3>{title}</h3><span className="service-plus"><Plus/></span></summary><p>{desc}</p></details>)}</div>
       </section>
 
+
+      <section className="process section-pad" id="process">
+        <div className="section-kicker mono"><span>05 / THE WAY WE WANDER</span><span>OUR CREATIVE PROCESS <Asterisk size={16}/></span></div>
+        <div className="process-heading"><h2>From what if<br/>to <em>what's next.</em></h2><p>No mysterious agency jargon.<br/>Just a thoughtful way to make good ideas real.</p></div>
+        <div className="process-grid">{processSteps.map(step=><article className={`process-card ${step.tone}`} key={step.n}>
+          <div className="process-card-top"><span className="mono tiny">{step.n} / 04</span><span className="process-mark">{step.mark}</span></div>
+          <div><span className="mono tiny">{step.label}</span><h3>{step.title}</h3><p>{step.copy}</p></div>
+        </article>)}</div>
+        <p className="process-note mono">THE STEPS CAN LOOP. THE BEST IDEAS USUALLY DO.</p>
+      </section>
+
       <section className="manifesto">
         <div className="manifesto-top mono"><span>A FRIENDLY REMINDER</span><span>KEEP IT INTERESTING ✳</span></div>
         <p>Less same-same.<br/>More <em>something else.</em></p>
         <div className="manifesto-bottom"><span>MAKE ROOM FOR THE UNEXPECTED.</span><span>THAT'S WHERE THE GOOD STUFF LIVES ↗</span></div>
       </section>
 
+      <MoodUniverse/>
+
       <section className="contact section-pad" id="contact">
-        <div className="section-kicker mono"><span>05 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>07 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
         <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="#work">EXPLORE THE PLAYGROUND <ArrowUpRight/></a></div>
         <div className="contact-doodle contact-cat" aria-label="Smiling cat"><svg viewBox="0 0 220 200" role="img"><path d="M35 72 22 12 78 47Q110 31 142 47L198 12 185 75Q202 111 181 151 157 185 110 185 63 185 39 151 18 111 35 72Z" fill="#ffe45e" stroke="#241333" strokeWidth="8" strokeLinejoin="round"/><path d="M65 103q13-17 26 0M129 103q13-17 26 0" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/><path d="M101 119q9 9 18 0-9 18-18 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="3"/><path d="M110 133q-13 17-27 4m27-4q13 17 27 4" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/><path d="m35 122-25-7m27 23-26 5m174-21 25-7m-27 23 26 5" stroke="#241333" strokeWidth="5" strokeLinecap="round"/></svg></div>
       </section>
