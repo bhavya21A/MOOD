@@ -210,9 +210,14 @@ function MoodUniverse(){
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(range > 0 ? (window.scrollY / range) * 100 : 0);
+    };
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -227,12 +232,13 @@ function App() {
       <BalloonCreature type="flower" color="pink" className="fixed-balloon fixed-balloon-left" label="Pop the pink balloon flower"/>
       <BalloonCreature type="giraffe" color="yellow" className="fixed-balloon fixed-balloon-right" label="Pop the yellow balloon giraffe"/>
     </div>
+    <div className="reading-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
     <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" xChannelSelector="R" yChannelSelector="G" scale="18"/></filter></svg>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
+        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#toolkit" onClick={closeMenu}>TOOLKIT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
@@ -318,6 +324,18 @@ function App() {
         <div className="craft-foot"><span className="mono tiny">THE AIM</span><p>Distinctive enough to be remembered.<br/><em>Thoughtful enough to be used.</em></p></div>
       </section>
 
+      <section className="toolkit section-pad" id="toolkit">
+        <div className="section-kicker mono"><span>05.5 / THE MOOD TOOLKIT</span><span>TURN THE CARDS <Asterisk size={16}/></span></div>
+        <div className="toolkit-heading"><h2>Good design has<br/><em>more than one layer.</em></h2><p>Tap a card. There's more to the work than what you see at first glance.</p></div>
+        <div className="flip-grid">
+          <details className="flip-card flip-lilac"><summary><div className="flip-inner"><div className="flip-face flip-front"><span className="mono tiny">01 / THE THINKING</span><span className="flip-icon">✳</span><h3>Start with<br/><em>the why.</em></h3><span className="flip-hint">FLIP TO EXPLORE ↗</span></div><div className="flip-face flip-back"><span className="mono tiny">THE FOUNDATION</span><h3>Purpose before pixels.</h3><p>Understand the audience, define the problem and give every creative decision a reason to exist.</p><ul><li>Audience and context</li><li>Goals and content priorities</li><li>Clear experience direction</li></ul><span className="flip-hint">TAP TO TURN BACK ↗</span></div></div></summary></details>
+          <details className="flip-card flip-lime"><summary><div className="flip-inner"><div className="flip-face flip-front"><span className="mono tiny">02 / THE LOOK</span><span className="flip-icon">✿</span><h3>Build a visual<br/><em>language.</em></h3><span className="flip-hint">FLIP TO EXPLORE ↗</span></div><div className="flip-face flip-back"><span className="mono tiny">THE IDENTITY</span><h3>Make it recognisable.</h3><p>Bring consistency to the details so the brand feels like itself across screens, formats and moments.</p><ul><li>Typography and colour</li><li>Art direction and layout</li><li>Reusable visual patterns</li></ul><span className="flip-hint">TAP TO TURN BACK ↗</span></div></div></summary></details>
+          <details className="flip-card flip-coral"><summary><div className="flip-inner"><div className="flip-face flip-front"><span className="mono tiny">03 / THE FEEL</span><span className="flip-icon">◎</span><h3>Add a little<br/><em>movement.</em></h3><span className="flip-hint">FLIP TO EXPLORE ↗</span></div><div className="flip-face flip-back"><span className="mono tiny">THE INTERACTION</span><h3>Invite people in.</h3><p>Use motion and feedback to make the interface feel responsive, intuitive and enjoyable—not distracting.</p><ul><li>Micro-interactions</li><li>Transitions and feedback</li><li>Accessible interaction states</li></ul><span className="flip-hint">TAP TO TURN BACK ↗</span></div></div></summary></details>
+          <details className="flip-card flip-blue"><summary><div className="flip-inner"><div className="flip-face flip-front"><span className="mono tiny">04 / THE BUILD</span><span className="flip-icon">〈/〉</span><h3>Make it<br/><em>work beautifully.</em></h3><span className="flip-hint">FLIP TO EXPLORE ↗</span></div><div className="flip-face flip-back"><span className="mono tiny">THE DELIVERY</span><h3>Details that hold up.</h3><p>Build responsive, maintainable interfaces and check the experience across screen sizes and input methods.</p><ul><li>React and JavaScript</li><li>Responsive frontend</li><li>Quality and usability checks</li></ul><span className="flip-hint">TAP TO TURN BACK ↗</span></div></div></summary></details>
+        </div>
+        <p className="toolkit-note mono">THE BEST EXPERIENCES FEEL EFFORTLESS. THE THINKING BEHIND THEM ISN'T.</p>
+      </section>
+
       <section className="process section-pad" id="process">
         <div className="section-kicker mono"><span>06 / THE WAY WE WANDER</span><span>OUR CREATIVE PROCESS <Asterisk size={16}/></span></div>
         <div className="process-heading"><h2>From what if<br/>to <em>what's next.</em></h2><p>No mysterious agency jargon.<br/>Just a thoughtful way to make good ideas real.</p></div>
@@ -368,7 +386,7 @@ function App() {
     <footer className="footer">
       <div className="footer-main">
         <div className="footer-brand"><a href="#top" className="footer-logo">MOOD<span>®</span></a><p>A little weird.<br/>A lot creative.</p><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span></div>
-        <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#craft">The craft behind it</a><a href="#process">Our process</a></div>
+        <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#craft">The craft behind it</a><a href="#toolkit">The MOOD toolkit</a><a href="#process">Our process</a></div>
         <div className="footer-column"><span className="mono tiny footer-label">THE MOOD WORLD</span><a href="#universe">Meet the mood-makers</a><a href="#good-fit">Who it's for</a><a href="#faq">Frequently asked</a><a href="#contact">Start a conversation</a></div>
         <div className="footer-note"><span className="mono tiny footer-label">A SMALL REMINDER</span><p>Good ideas don't have to look like everything else.</p><a className="footer-contact-link" href="#contact">GOT SOMETHING IN MIND? <ArrowUpRight size={15}/></a></div>
       </div>
