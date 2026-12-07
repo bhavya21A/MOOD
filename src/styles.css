@@ -211,18 +211,88 @@
 @media(max-width:900px){.hero-cat{right:4%;top:51%;width:88px}.contact-cat{right:5%;top:34%;width:190px}}
 @media(max-width:650px){.hero-cat{right:5%;top:55%;width:67px}.hero-cat span{font-size:6px}.contact-cat{right:1%;top:43%;width:130px;opacity:.9}}
 
-/* Actual animated liquid drips on project art: reveal on hover/tap */
-.liquid-drips{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s}
-.liquid-drips i{position:absolute;top:-2px;width:clamp(14px,2.4vw,28px);height:0;background:var(--lime);border-radius:0 0 18px 18px;filter:drop-shadow(0 3px 2px rgba(36,19,51,.12));transform-origin:top;transition:height .55s cubic-bezier(.2,.8,.2,1)}
-.liquid-drips i:nth-child(1){left:13%;transition-delay:.02s}
-.liquid-drips i:nth-child(2){left:31%;width:18px;transition-delay:.12s}
-.liquid-drips i:nth-child(3){left:52%;width:25px;transition-delay:.06s}
-.liquid-drips i:nth-child(4){left:73%;width:15px;transition-delay:.18s}
-.liquid-drips i:nth-child(5){left:89%;width:21px;transition-delay:.1s}
-.project-card:hover .liquid-drips,.project-card:focus-within .liquid-drips,.project-card:active .liquid-drips{opacity:1}
-.project-card:hover .liquid-drips i,.project-card:focus-within .liquid-drips i,.project-card:active .liquid-drips i{height:clamp(38px,8vw,92px);animation:drip-wobble 1.7s ease-in-out infinite alternate}
-.project-card:nth-child(2) .liquid-drips i{background:#ff5b5b}
-.project-card:nth-child(3) .liquid-drips i{background:#d6ff00}
-@keyframes drip-wobble{from{border-radius:0 0 55% 45%;transform:scaleX(.92)}to{border-radius:0 0 45% 55%;transform:scaleX(1.08) translateY(5px)}}
-@media(hover:none){.project-card:active .liquid-drips{opacity:1}.project-card:active .liquid-drips i{height:54px}}
-@media(prefers-reduced-motion:reduce){.hero-cat,.contact-cat{animation:none}.liquid-drips i{animation:none!important}}
+.liquid-drips i{animation:none!important}}
+
+
+/* Balloon sculptures: deliberately larger, including on small screens */
+.floating-balloon-layer{z-index:19}
+.floating-balloon-layer .fixed-balloon{
+  width:clamp(156px,15vw,210px)!important;
+  filter:drop-shadow(0 15px 14px rgba(36,19,51,.23));
+}
+.fixed-balloon-left{left:.4%;top:41%}
+.fixed-balloon-right{right:.2%;top:23%;width:clamp(188px,18vw,244px)!important}
+.fixed-balloon-low{left:2.4%;bottom:5%;width:clamp(142px,13vw,184px)!important}
+@media(max-width:900px){
+ .floating-balloon-layer .fixed-balloon{width:116px!important}
+ .fixed-balloon-right{width:142px!important}
+ .fixed-balloon-low{width:106px!important}
+}
+@media(max-width:650px){
+ .floating-balloon-layer .fixed-balloon{width:88px!important;opacity:1}
+ .fixed-balloon-left{left:-3%;top:43%}
+ .fixed-balloon-right{right:-3%;top:25%;width:108px!important}
+ .fixed-balloon-low{left:-1%;bottom:7%;width:82px!important}
+}
+
+/* Glossy neon slime: a pooled top edge that stretches into rounded, wobbling drips */
+.slime-drip-layer{
+  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
+  opacity:0;transition:opacity .25s ease;
+}
+.slime-cap{
+  position:absolute;left:-3%;top:-24px;width:106%;height:54px;
+  border-radius:0 0 48% 42%/0 0 68% 62%;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.48) 4% 9%,transparent 23%),
+    radial-gradient(ellipse at 73% 18%,rgba(255,255,255,.7),transparent 22%),
+    linear-gradient(180deg,#f5ff9c 0%,#d6ff00 24%,#a9d900 67%,#76a900 100%);
+  box-shadow:inset 0 5px 8px rgba(255,255,255,.72),inset 0 -8px 12px rgba(65,105,0,.24),0 7px 13px rgba(78,117,0,.2);
+}
+.slime-cap:after{
+  content:"";position:absolute;left:8%;top:17px;width:37%;height:7px;
+  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(2px);transform:rotate(-3deg);
+}
+.slime-drip-layer i{
+  position:absolute;top:5px;width:clamp(23px,3vw,39px);height:0;
+  border-radius:48% 52% 48% 48%/18% 18% 78% 82%;
+  background:
+    radial-gradient(ellipse at 32% 18%,rgba(255,255,255,.98) 0 7%,rgba(255,255,255,.55) 8% 15%,transparent 30%),
+    linear-gradient(105deg,#8fb900 0%,#d9ff00 24%,#f3ff83 43%,#c9f000 66%,#75a900 100%);
+  box-shadow:inset 4px 0 6px rgba(255,255,255,.5),inset -5px 0 8px rgba(65,100,0,.23),0 7px 10px rgba(73,105,0,.18);
+  transform:translateY(-10px) scaleY(.15);transform-origin:top;
+}
+.slime-drip-layer i:after{
+  content:"";position:absolute;left:23%;top:13%;width:23%;height:35%;
+  border-radius:50%;background:rgba(255,255,255,.68);filter:blur(2px);
+}
+.slime-drip-layer i:nth-of-type(1){left:12%;--drop:76px;--delay:0s}
+.slime-drip-layer i:nth-of-type(2){left:29%;width:31px;--drop:118px;--delay:.16s}
+.slime-drip-layer i:nth-of-type(3){left:49%;width:43px;--drop:91px;--delay:.08s}
+.slime-drip-layer i:nth-of-type(4){left:71%;width:27px;--drop:132px;--delay:.24s}
+.slime-drip-layer i:nth-of-type(5){left:88%;width:36px;--drop:83px;--delay:.12s}
+.project-card:hover .slime-drip-layer,
+.project-card:focus-within .slime-drip-layer,
+.project-card:active .slime-drip-layer{opacity:1}
+.project-card:hover .slime-drip-layer i,
+.project-card:focus-within .slime-drip-layer i,
+.project-card:active .slime-drip-layer i{
+  animation:slime-pull 2.1s var(--delay) ease-in-out infinite;
+}
+.slime-glint{
+  position:absolute;right:13%;top:20px;width:30px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.82);filter:blur(3px);transform:rotate(-18deg);
+  opacity:0;transition:opacity .3s .15s;
+}
+.project-card:hover .slime-glint,.project-card:focus-within .slime-glint,.project-card:active .slime-glint{opacity:1}
+@keyframes slime-pull{
+  0%,100%{height:0;transform:translateY(-8px) scaleY(.12);border-radius:50% 50% 45% 45%/20% 20% 80% 80%}
+  24%{height:calc(var(--drop)*.88);transform:translateY(0) scaleY(1);border-radius:48% 52% 48% 48%/18% 18% 78% 82%}
+  56%{height:calc(var(--drop)*1.08);transform:translateY(4px) scaleY(1.02);border-radius:48% 52% 52% 48%/14% 14% 84% 86%}
+  78%{height:calc(var(--drop)*.94);transform:translateY(0) scaleY(.98)}
+}
+@media(hover:none){
+ .project-card:active .slime-drip-layer{opacity:1}
+ .project-card:active .slime-drip-layer i{animation:slime-pull 1.8s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.slime-drip-layer i{animation:none!important}}
