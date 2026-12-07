@@ -141,30 +141,39 @@
 }
 
 
-/* Page-edge balloon accents: attached to sections, so they scroll with the page */
-.intro,.work,.services{position:relative}
-.page-balloon{
-  position:absolute!important;z-index:3;
-  width:clamp(76px,9vw,124px)!important;max-width:none!important;
-  pointer-events:auto;filter:drop-shadow(0 10px 9px rgba(36,19,51,.16));
+/* Viewport-pinned balloon sculptures: stay in place while the page scrolls */
+.floating-balloon-layer{
+  position:fixed;inset:0;z-index:18;
+  pointer-events:none;overflow:hidden;
 }
-.page-balloon-left{left:-2.5%;top:48%;rotate:-12deg}
-.page-balloon-right{right:-2.2%;top:43%;rotate:9deg;width:clamp(88px,10vw,138px)!important}
-.page-balloon-low{left:2%;bottom:8%;rotate:-9deg;width:clamp(72px,8vw,108px)!important}
+.floating-balloon-layer .fixed-balloon{
+  position:absolute!important;display:block;
+  width:clamp(76px,8.5vw,118px)!important;max-width:none!important;
+  pointer-events:auto;filter:drop-shadow(0 10px 9px rgba(36,19,51,.17));
+  transform-origin:center;
+}
+.fixed-balloon-left{left:1.2%;top:43%;rotate:-13deg;animation:fixed-float-left 7s ease-in-out infinite}
+.fixed-balloon-right{right:1.1%;top:25%;width:clamp(92px,10vw,138px)!important;rotate:10deg;animation:fixed-float-right 8s ease-in-out infinite}
+.fixed-balloon-low{left:3.5%;bottom:7%;width:clamp(68px,7.5vw,102px)!important;rotate:-8deg;animation:fixed-float-low 9s ease-in-out infinite}
+@keyframes fixed-float-left{0%,100%{translate:0 0;rotate:-13deg}50%{translate:3px -8px;rotate:-8deg}}
+@keyframes fixed-float-right{0%,100%{translate:0 0;rotate:10deg}50%{translate:-4px 7px;rotate:15deg}}
+@keyframes fixed-float-low{0%,100%{translate:0 0;rotate:-8deg}50%{translate:4px -6px;rotate:-3deg}}
 @media(max-width:900px){
- .page-balloon-left{left:-1.5%;top:58%}
- .page-balloon-right{right:-1%;top:54%}
- .page-balloon-low{left:1%;bottom:5%}
- .page-balloon{width:76px!important}
- .page-balloon-right{width:88px!important}
+ .floating-balloon-layer .fixed-balloon{width:68px!important}
+ .fixed-balloon-right{width:82px!important}
+ .fixed-balloon-low{width:62px!important}
 }
 @media(max-width:650px){
- .page-balloon{width:48px!important;opacity:.92}
- .page-balloon-left{left:-2%;top:67%}
- .page-balloon-right{right:-2%;top:62%;width:58px!important}
- .page-balloon-low{left:0;bottom:2%;width:45px!important}
+ .floating-balloon-layer .fixed-balloon{width:45px!important;opacity:.94}
+ .fixed-balloon-left{left:-1.5%;top:44%}
+ .fixed-balloon-right{right:-1.5%;top:27%;width:57px!important}
+ .fixed-balloon-low{left:1%;bottom:8%;width:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-balloon-layer .fixed-balloon{animation:none!important}
 }
 
+/* Visible liquid distortion on project-card hover; dither bursts remain interactive */
 /* Visible liquid distortion on project-card hover; dither bursts remain interactive */
 .effect-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .project-art{isolation:isolate;overflow:hidden}
