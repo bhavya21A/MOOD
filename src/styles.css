@@ -148,26 +148,26 @@
 }
 .floating-balloon-layer .fixed-balloon{
   position:absolute!important;display:block;
-  width:clamp(76px,8.5vw,118px)!important;max-width:none!important;
+  width:clamp(104px,11vw,154px)!important;max-width:none!important;
   pointer-events:auto;filter:drop-shadow(0 10px 9px rgba(36,19,51,.17));
   transform-origin:center;
 }
 .fixed-balloon-left{left:1.2%;top:43%;rotate:-13deg;animation:fixed-float-left 7s ease-in-out infinite}
-.fixed-balloon-right{right:1.1%;top:25%;width:clamp(92px,10vw,138px)!important;rotate:10deg;animation:fixed-float-right 8s ease-in-out infinite}
-.fixed-balloon-low{left:3.5%;bottom:7%;width:clamp(68px,7.5vw,102px)!important;rotate:-8deg;animation:fixed-float-low 9s ease-in-out infinite}
+.fixed-balloon-right{right:1.1%;top:25%;width:clamp(122px,13vw,178px)!important;rotate:10deg;animation:fixed-float-right 8s ease-in-out infinite}
+.fixed-balloon-low{left:3.5%;bottom:7%;width:clamp(94px,10vw,132px)!important;rotate:-8deg;animation:fixed-float-low 9s ease-in-out infinite}
 @keyframes fixed-float-left{0%,100%{translate:0 0;rotate:-13deg}50%{translate:3px -8px;rotate:-8deg}}
 @keyframes fixed-float-right{0%,100%{translate:0 0;rotate:10deg}50%{translate:-4px 7px;rotate:15deg}}
 @keyframes fixed-float-low{0%,100%{translate:0 0;rotate:-8deg}50%{translate:4px -6px;rotate:-3deg}}
 @media(max-width:900px){
- .floating-balloon-layer .fixed-balloon{width:68px!important}
- .fixed-balloon-right{width:82px!important}
- .fixed-balloon-low{width:62px!important}
+ .floating-balloon-layer .fixed-balloon{width:88px!important}
+ .fixed-balloon-right{width:104px!important}
+ .fixed-balloon-low{width:80px!important}
 }
 @media(max-width:650px){
- .floating-balloon-layer .fixed-balloon{width:45px!important;opacity:.94}
+ .floating-balloon-layer .fixed-balloon{width:61px!important;opacity:.94}
  .fixed-balloon-left{left:-1.5%;top:44%}
- .fixed-balloon-right{right:-1.5%;top:27%;width:57px!important}
- .fixed-balloon-low{left:1%;bottom:8%;width:42px!important}
+ .fixed-balloon-right{right:-1.5%;top:27%;width:73px!important}
+ .fixed-balloon-low{left:1%;bottom:8%;width:55px!important}
 }
 @media(prefers-reduced-motion:reduce){
  .floating-balloon-layer .fixed-balloon{animation:none!important}
@@ -192,3 +192,37 @@
 .project-art .project-number,.project-art .project-shape,.project-art .project-visual,.project-art .project-open{position:relative;z-index:2}
 @media(hover:none){.dither-canvas{display:none}}
 @media(prefers-reduced-motion:reduce){.hero .balloon-dog-hero svg{filter:none!important}}
+
+
+/* Bigger viewport balloon sculptures */
+.floating-balloon-layer{z-index:19}
+.floating-balloon-layer .fixed-balloon{filter:drop-shadow(0 13px 12px rgba(36,19,51,.22))}
+@media(max-width:650px){
+ .fixed-balloon-left{left:-2%;top:44%}
+ .fixed-balloon-right{right:-2%;top:27%}
+}
+
+/* Cat-face accents */
+.hero-cat{position:absolute;z-index:7;right:7%;top:47%;width:clamp(74px,9vw,126px);transform:rotate(10deg);animation:cat-bob 5.5s ease-in-out infinite;pointer-events:none}
+.hero-cat svg,.contact-cat svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-cat span{display:block;margin-top:3px;text-align:center;font:8px 'DM Mono';letter-spacing:.08em;line-height:1.3;color:var(--espresso)}
+.contact-cat{width:clamp(150px,22vw,285px);right:11%;top:24%;font-size:0;transform:rotate(12deg);animation:cat-bob 5.5s ease-in-out infinite}
+@keyframes cat-bob{0%,100%{translate:0 0;rotate:8deg}50%{translate:0 -12px;rotate:13deg}}
+@media(max-width:900px){.hero-cat{right:4%;top:51%;width:88px}.contact-cat{right:5%;top:34%;width:190px}}
+@media(max-width:650px){.hero-cat{right:5%;top:55%;width:67px}.hero-cat span{font-size:6px}.contact-cat{right:1%;top:43%;width:130px;opacity:.9}}
+
+/* Actual animated liquid drips on project art: reveal on hover/tap */
+.liquid-drips{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s}
+.liquid-drips i{position:absolute;top:-2px;width:clamp(14px,2.4vw,28px);height:0;background:var(--lime);border-radius:0 0 18px 18px;filter:drop-shadow(0 3px 2px rgba(36,19,51,.12));transform-origin:top;transition:height .55s cubic-bezier(.2,.8,.2,1)}
+.liquid-drips i:nth-child(1){left:13%;transition-delay:.02s}
+.liquid-drips i:nth-child(2){left:31%;width:18px;transition-delay:.12s}
+.liquid-drips i:nth-child(3){left:52%;width:25px;transition-delay:.06s}
+.liquid-drips i:nth-child(4){left:73%;width:15px;transition-delay:.18s}
+.liquid-drips i:nth-child(5){left:89%;width:21px;transition-delay:.1s}
+.project-card:hover .liquid-drips,.project-card:focus-within .liquid-drips,.project-card:active .liquid-drips{opacity:1}
+.project-card:hover .liquid-drips i,.project-card:focus-within .liquid-drips i,.project-card:active .liquid-drips i{height:clamp(38px,8vw,92px);animation:drip-wobble 1.7s ease-in-out infinite alternate}
+.project-card:nth-child(2) .liquid-drips i{background:#ff5b5b}
+.project-card:nth-child(3) .liquid-drips i{background:#d6ff00}
+@keyframes drip-wobble{from{border-radius:0 0 55% 45%;transform:scaleX(.92)}to{border-radius:0 0 45% 55%;transform:scaleX(1.08) translateY(5px)}}
+@media(hover:none){.project-card:active .liquid-drips{opacity:1}.project-card:active .liquid-drips i{height:54px}}
+@media(prefers-reduced-motion:reduce){.hero-cat,.contact-cat{animation:none}.liquid-drips i{animation:none!important}}
