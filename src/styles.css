@@ -296,3 +296,89 @@
  .project-card:active .slime-drip-layer i{animation:slime-pull 1.8s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.slime-drip-layer i{animation:none!important}}
+
+
+/* FINAL REPAIR — visible glossy slime + larger viewport balloon sculptures */
+.project-grid .project-card{position:relative}
+.project-grid .project-card .project-art{position:relative!important;isolation:isolate;overflow:hidden}
+.floating-balloon-layer{position:fixed!important;inset:0!important;z-index:999!important;pointer-events:none!important;overflow:hidden!important}
+.floating-balloon-layer .fixed-balloon{
+  position:absolute!important;display:block!important;height:auto!important;max-width:none!important;
+  pointer-events:auto!important;line-height:0!important;
+  width:clamp(180px,17vw,232px)!important;
+  filter:drop-shadow(0 17px 15px rgba(36,19,51,.25))!important;
+}
+.floating-balloon-layer .fixed-balloon svg{display:block!important;width:100%!important;height:auto!important}
+.floating-balloon-layer .fixed-balloon-left{left:.2%!important;top:39%!important;right:auto!important;bottom:auto!important}
+.floating-balloon-layer .fixed-balloon-right{right:0!important;top:19%!important;left:auto!important;bottom:auto!important;width:clamp(205px,19vw,258px)!important}
+.floating-balloon-layer .fixed-balloon-low{left:1.5%!important;bottom:3%!important;right:auto!important;top:auto!important;width:clamp(160px,14vw,194px)!important}
+@media(max-width:900px){
+ .floating-balloon-layer .fixed-balloon{width:132px!important}
+ .floating-balloon-layer .fixed-balloon-right{width:154px!important}
+ .floating-balloon-layer .fixed-balloon-low{width:116px!important}
+}
+@media(max-width:650px){
+ .floating-balloon-layer .fixed-balloon{width:104px!important;opacity:1!important}
+ .floating-balloon-layer .fixed-balloon-left{left:-2%!important;top:42%!important}
+ .floating-balloon-layer .fixed-balloon-right{right:-2%!important;top:23%!important;width:126px!important}
+ .floating-balloon-layer .fixed-balloon-low{left:-1%!important;bottom:5%!important;width:96px!important}
+}
+
+/* Slime sits over the artwork: glossy, dimensional, and animated on hover/tap */
+.project-card .slime-drip-layer{
+  position:absolute!important;inset:0!important;z-index:5!important;display:block!important;
+  overflow:hidden!important;pointer-events:none!important;opacity:0!important;
+  transition:opacity .18s ease!important;
+}
+.project-card .slime-cap{
+  position:absolute!important;display:block!important;left:-3%!important;top:-17px!important;
+  width:106%!important;height:52px!important;border-radius:0 0 48% 42%/0 0 68% 62%!important;
+  background:
+    radial-gradient(ellipse at 17% 30%,rgba(255,255,255,.98) 0 2%,rgba(255,255,255,.66) 3% 7%,transparent 19%),
+    radial-gradient(ellipse at 78% 23%,rgba(255,255,255,.78),transparent 18%),
+    linear-gradient(180deg,#f7ffb1 0%,#eaff45 13%,#caff00 37%,#9ac900 76%,#668d00 100%)!important;
+  box-shadow:inset 0 5px 8px rgba(255,255,255,.85),inset 0 -9px 13px rgba(53,83,0,.34),0 8px 15px rgba(58,91,0,.28)!important;
+}
+.project-card .slime-cap:after{
+  content:""!important;position:absolute!important;left:9%!important;top:13px!important;width:35%!important;height:8px!important;
+  border-radius:50%!important;background:rgba(255,255,255,.9)!important;filter:blur(2px)!important;
+}
+.project-card .slime-drip-layer i{
+  position:absolute!important;display:block!important;top:22px!important;height:0;
+  border-radius:48% 52% 48% 48%/14% 14% 82% 86%!important;
+  background:
+    radial-gradient(ellipse at 29% 12%,rgba(255,255,255,.98) 0 5%,rgba(255,255,255,.65) 6% 12%,transparent 25%),
+    linear-gradient(100deg,#719900 0%,#a9d800 18%,#e8ff57 39%,#d0f000 62%,#82ae00 100%)!important;
+  box-shadow:inset 5px 0 7px rgba(255,255,255,.56),inset -6px 0 9px rgba(48,75,0,.32),0 8px 12px rgba(55,82,0,.25)!important;
+  transform:translateY(-5px) scaleY(.08);transform-origin:top center;
+}
+.project-card .slime-drip-layer i:after{
+  content:""!important;position:absolute!important;left:22%!important;top:9%!important;width:24%!important;height:30%!important;
+  border-radius:50%!important;background:rgba(255,255,255,.8)!important;filter:blur(2px)!important;
+}
+.project-card .slime-drip-layer i:nth-of-type(1){left:10%!important;width:30px!important;--drop:82px;--delay:0s}
+.project-card .slime-drip-layer i:nth-of-type(2){left:28%!important;width:39px!important;--drop:126px;--delay:.13s}
+.project-card .slime-drip-layer i:nth-of-type(3){left:49%!important;width:47px!important;--drop:96px;--delay:.06s}
+.project-card .slime-drip-layer i:nth-of-type(4){left:70%!important;width:34px!important;--drop:138px;--delay:.2s}
+.project-card .slime-drip-layer i:nth-of-type(5){left:88%!important;width:39px!important;--drop:88px;--delay:.1s}
+.project-card:hover .slime-drip-layer,
+.project-card:focus-within .slime-drip-layer,
+.project-card:active .slime-drip-layer{opacity:1!important}
+.project-card:hover .slime-drip-layer i,
+.project-card:focus-within .slime-drip-layer i,
+.project-card:active .slime-drip-layer i{animation:real-slime-stretch 2.35s var(--delay) cubic-bezier(.45,0,.25,1) infinite!important}
+.project-card .slime-glint{z-index:2}
+@keyframes real-slime-stretch{
+  0%,100%{height:0;transform:translateY(-5px) scaleY(.08)}
+  22%{height:calc(var(--drop)*.72);transform:translateY(0) scaleY(1)}
+  48%{height:calc(var(--drop)*1.08);transform:translateY(3px) scaleY(1.02)}
+  67%{height:calc(var(--drop)*.94);transform:translateY(0) scaleY(.98)}
+  82%{height:calc(var(--drop)*1.02);transform:translateY(2px) scaleY(1)}
+}
+@media(hover:none){
+ .project-card:active .slime-drip-layer{opacity:1!important}
+ .project-card:active .slime-drip-layer i{animation:real-slime-stretch 1.7s ease-in-out infinite!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-card .slime-drip-layer i{animation:none!important}
+}
