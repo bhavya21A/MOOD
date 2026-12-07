@@ -808,3 +808,34 @@
  .fieldbook-hint{font-size:8px;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){.fieldbook-closed,.fieldbook-cover-art,.fieldbook-page-art,.fieldbook-spread{animation:none!important;transition:none!important}}
+
+/* Physical page turn: hinge the leaf at the book's centre seam */
+.fieldbook-spread.is-turning .fieldbook-page-right{
+  position:relative;z-index:8;transform-origin:left center;
+  backface-visibility:hidden;
+  animation:real-page-turn-next .56s cubic-bezier(.55,.05,.35,1) both;
+}
+.fieldbook-spread.turn-prev.is-turning .fieldbook-page-left{
+  position:relative;z-index:8;transform-origin:right center;
+  backface-visibility:hidden;
+  animation:real-page-turn-prev .56s cubic-bezier(.55,.05,.35,1) both;
+}
+@keyframes real-page-turn-next{
+  0%{transform:rotateY(0);filter:brightness(1)}
+  48%{filter:brightness(.84)}
+  100%{transform:rotateY(-180deg);filter:brightness(1)}
+}
+@keyframes real-page-turn-prev{
+  0%{transform:rotateY(0);filter:brightness(1)}
+  48%{filter:brightness(.84)}
+  100%{transform:rotateY(180deg);filter:brightness(1)}
+}
+.fieldbook-spread.is-turning .fieldbook-page-right:after,
+.fieldbook-spread.turn-prev.is-turning .fieldbook-page-left:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 55%,rgba(36,19,51,.18));
+}
+@media(prefers-reduced-motion:reduce){
+ .fieldbook-spread.is-turning .fieldbook-page-right,
+ .fieldbook-spread.turn-prev.is-turning .fieldbook-page-left{animation:none!important}
+}
