@@ -119,7 +119,8 @@ function DitherBurst(){
   },[]);
   return <canvas ref={canvasRef} className="dither-canvas" aria-hidden="true"/>;
 }
-\nfunction App() {
+
+function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -136,12 +137,6 @@ function DitherBurst(){
   const closeMenu = () => setMenuOpen(false);
   return <div className="site-shell">
     <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-    <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
-      <BalloonCreature type="flower" color="pink" className="float-flower" label="Pop the floating pink balloon flower"/>
-      <BalloonCreature type="giraffe" color="yellow" className="float-giraffe" label="Pop the floating yellow balloon giraffe"/>
-      <BalloonCreature type="dog" color="lilac" className="float-dog" label="Pop the floating lilac balloon dog"/>
-      <BalloonCreature type="sword" color="aqua" className="float-sword" label="Pop the floating aqua balloon twist"/>
-    </div>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
@@ -165,7 +160,7 @@ function DitherBurst(){
           <div className="hero-coordinate mono">26° / 80°<br/>GOOD VIBRATIONS</div>
         </div>
         <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
-        <BalloonDog className="balloon-dog-hero"/>
+        <div className="scroll-balloon-cluster" aria-label="A little balloon cluster near the scroll prompt"><BalloonCreature type="flower" color="pink" className="scroll-balloon-flower" label="Pop the pink balloon flower"/><BalloonCreature type="sword" color="aqua" className="scroll-balloon-sword" label="Pop the aqua balloon twist"/></div>
         <div className="hero-spark spark-one">✳</div><div className="hero-spark spark-two">✦</div>
       </section>
 
