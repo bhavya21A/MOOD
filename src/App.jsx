@@ -62,6 +62,24 @@ function BalloonCreature({type='dog',className='',color='pink',label}){
 }
 function BalloonDog({className=''}){return <BalloonCreature type="dog" className={className} color="pink" label="Pop the pink balloon dog"/>;}
 
+function MonsterPal({className=''}) {
+  return <div className={`monster-pal ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 220 190">
+      <ellipse cx="112" cy="174" rx="65" ry="9" fill="#241333" opacity=".16"/>
+      <path d="M42 111C27 83 42 43 76 34c15-20 48-23 67-7 31 3 49 31 39 60 13 27-2 59-28 66-21 19-58 15-75 1-29 2-49-17-37-43Z" fill="#7b55ff" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
+      <path d="M73 39 62 12l31 15M143 27l25-21 2 38" fill="#b8f34a" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
+      <ellipse cx="91" cy="83" rx="19" ry="25" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
+      <ellipse cx="143" cy="82" rx="19" ry="25" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
+      <circle cx="96" cy="87" r="7" fill="#241333"/><circle cx="138" cy="87" r="7" fill="#241333"/>
+      <path d="M100 119q15 17 31 0" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M51 115q-24 2-27 24m151-17q23 8 24 26" fill="none" stroke="#241333" strokeWidth="9" strokeLinecap="round"/>
+      <path d="M84 151q-8 17-20 22m76-20q9 17 22 19" fill="none" stroke="#241333" strokeWidth="10" strokeLinecap="round"/>
+      <path d="M66 54q12-12 24-8m47-7q13-5 23 5" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".7"/>
+    </svg>
+    <span>HEY, YOU!</span>
+  </div>;
+}
+
 function Brochure() {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -159,6 +177,7 @@ function App() {
           <h1 className="hero-title"><span className="title-line">MAKE SOME</span><span className="title-line title-second"><em>MOOD</em><span className="registered">®</span><span className="title-period">.</span></span></h1>
         </div>
         <div className="hero-sticker"><span>IDEAS</span><strong>WITH<br/>FEELING</strong><i>↘</i></div>
+        <MonsterPal className="hero-monster" />
         <div className="hero-cat" aria-hidden="true"><svg viewBox="0 0 120 112"><path d="M20 42 15 9 43 27Q60 20 77 27L105 9 100 44Q110 62 98 83 84 104 60 104 35 104 21 83 9 63 20 42Z" fill="#fff8e9" stroke="#241333" strokeWidth="5" strokeLinejoin="round"/><path d="M31 58q9-10 18 0M72 58q9-10 18 0" fill="none" stroke="#241333" strokeWidth="4" strokeLinecap="round"/><path d="M54 70q6 6 12 0-6 12-12 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="2"/><path d="M60 80q-7 11-15 3M60 80q7 11 15 3" fill="none" stroke="#241333" strokeWidth="3" strokeLinecap="round"/><path d="m18 70-13-3m15 12-14 3m94-12 13-3m-15 12 14 3" stroke="#241333" strokeWidth="2.5" strokeLinecap="round"/></svg><span>purr-fectly<br/>unexpected</span></div>
         <div className="hero-bottom">
           <p>We turn curious thoughts into<br/><em>things worth feeling.</em></p>
@@ -166,6 +185,7 @@ function App() {
           <div className="hero-coordinate mono">26° / 80°<br/>GOOD VIBRATIONS</div>
         </div>
         <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+        <div className="monster-city-strip" aria-hidden="true"><i/><i/><i/><i/><i/><span>MOOD CITY</span></div>
         <div className="hero-spark spark-one">✳</div><div className="hero-spark spark-two">✦</div>
       </section>
 
