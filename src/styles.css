@@ -141,39 +141,40 @@
 }
 
 
-/* Compact balloon accent: anchored beside the hero scroll prompt */
-.hero{overflow:hidden}
-.hero .scroll-balloon-cluster{
-  position:absolute;
-  right:4.5%;
-  bottom:4.5%;
-  width:clamp(112px,13vw,174px);
-  height:clamp(94px,10vw,132px);
-  z-index:4;
-  pointer-events:none;
+/* Page-edge balloon accents: attached to sections, so they scroll with the page */
+.intro,.work,.services{position:relative}
+.page-balloon{
+  position:absolute!important;z-index:3;
+  width:clamp(76px,9vw,124px)!important;max-width:none!important;
+  pointer-events:auto;filter:drop-shadow(0 10px 9px rgba(36,19,51,.16));
 }
-.scroll-balloon-cluster .balloon-creature{
-  position:absolute!important;
-  width:clamp(66px,7vw,94px)!important;
-  max-width:none!important;
-  pointer-events:auto;
-  filter:drop-shadow(0 8px 7px rgba(36,19,51,.15));
-}
-.scroll-balloon-flower{left:0;bottom:0;rotate:-13deg;animation:scroll-balloon-a 7s ease-in-out infinite}
-.scroll-balloon-sword{right:0;top:0;rotate:17deg;animation:scroll-balloon-b 8s ease-in-out infinite}
-@keyframes scroll-balloon-a{0%,100%{translate:0 0;rotate:-13deg}50%{translate:3px -6px;rotate:-8deg}}
-@keyframes scroll-balloon-b{0%,100%{translate:0 0;rotate:17deg}50%{translate:-3px 5px;rotate:11deg}}
+.page-balloon-left{left:-2.5%;top:48%;rotate:-12deg}
+.page-balloon-right{right:-2.2%;top:43%;rotate:9deg;width:clamp(88px,10vw,138px)!important}
+.page-balloon-low{left:2%;bottom:8%;rotate:-9deg;width:clamp(72px,8vw,108px)!important}
 @media(max-width:900px){
- .hero .scroll-balloon-cluster{right:2%;bottom:4%;width:116px;height:92px}
- .scroll-balloon-cluster .balloon-creature{width:62px!important}
+ .page-balloon-left{left:-1.5%;top:58%}
+ .page-balloon-right{right:-1%;top:54%}
+ .page-balloon-low{left:1%;bottom:5%}
+ .page-balloon{width:76px!important}
+ .page-balloon-right{width:88px!important}
 }
 @media(max-width:650px){
- .hero .scroll-balloon-cluster{right:1%;bottom:5%;width:88px;height:74px}
- .scroll-balloon-cluster .balloon-creature{width:49px!important}
+ .page-balloon{width:48px!important;opacity:.92}
+ .page-balloon-left{left:-2%;top:67%}
+ .page-balloon-right{right:-2%;top:62%;width:58px!important}
+ .page-balloon-low{left:0;bottom:2%;width:45px!important}
 }
-@media(prefers-reduced-motion:reduce){.scroll-balloon-cluster .balloon-creature{animation:none!important}}
 
-/* MOOD effects: living liquid visuals + interactive dither particles */
+/* Visible liquid distortion on project-card hover; dither bursts remain interactive */
+.effect-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.project-art{isolation:isolate;overflow:hidden}
+.project-visual{transform-origin:center;transition:transform .5s,filter .35s}
+.project-card:hover .project-visual{filter:url(#mood-liquid)}
+.dither-canvas{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.project-art .project-number,.project-art .project-shape,.project-art .project-visual,.project-art .project-open{position:relative;z-index:2}
+@media(hover:none){.dither-canvas{display:none}}
+@media(prefers-reduced-motion:reduce){.project-visual{filter:none!important}}
+
 .effect-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .hero .balloon-dog-hero svg{filter:url(#mood-liquid);transition:filter .35s ease}
 .hero .balloon-dog-hero:hover svg{filter:url(#mood-liquid) drop-shadow(0 8px 12px rgba(85,70,56,.16))}
