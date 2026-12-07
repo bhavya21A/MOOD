@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'luci
 
 const projects = [
   { n: '01', name: 'Soft rebellion', type: 'IDENTITY / ART DIRECTION', year: '2025', tone: 'project-lilac', shape: '✳', desc: 'A little louder. A lot more human.', visual: 'SR' },
-  { n: '02', name: 'Good things grow', type: 'CAMPAIGN / DIGITAL', year: '2025', tone: 'project-green', shape: '✿', desc: 'Making room for a brighter kind of everyday.', visual: 'grow' },
+  { n: '02', name: 'Good things grow', type: 'CAMPAIGN / DIGITAL', year: '2025', tone: 'project-sky', shape: '✿', desc: 'Making room for a brighter kind of everyday.', visual: 'grow' },
   { n: '03', name: 'Off the menu', type: 'STRATEGY / EXPERIENCE', year: '2024', tone: 'project-peach', shape: '◒', desc: 'A fresh take on doing things differently.', visual: 'OTM' }
 ];
 
