@@ -1089,9 +1089,18 @@
  .footer-bottom .tiny{font-size:8px}
 }
 
-/* Keep the playful balloon sculptures attached to the page, not pinned over the viewport */
-.floating-balloon-layer{position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;overflow:hidden!important}
-.floating-balloon-layer .fixed-balloon{pointer-events:auto!important}
+/* Keep balloon sculptures pinned to the viewport while the page scrolls */
+.floating-balloon-layer{
+ position:fixed!important;
+ inset:0!important;
+ z-index:18!important;
+ pointer-events:none!important;
+ overflow:hidden!important;
+}
+.floating-balloon-layer .fixed-balloon{
+ position:absolute!important;
+ pointer-events:auto!important;
+}
 @media(max-width:650px){
- .floating-balloon-layer .fixed-balloon{opacity:.82!important}
+ .floating-balloon-layer .fixed-balloon{opacity:.94!important}
 }
