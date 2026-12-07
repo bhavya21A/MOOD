@@ -87,6 +87,7 @@ function Brochure() {
   const [open,setOpen]=useState(false);
   const [spread,setSpread]=useState(0);
   const [direction,setDirection]=useState('next');
+  const [turning,setTurning]=useState(false);
   const pages=[
     [
       {tag:'01 / WHO WE ARE',title:<>A creative<br/><em>playground.</em></>,copy:'MOOD is a concept studio exploring the space where design, technology and imagination meet.',art:'✳',tone:'book-lilac'},
@@ -106,8 +107,12 @@ function Brochure() {
     ]
   ];
   const turn=(dir)=>{
+    if(turning)return;
+    const target=Math.max(0,Math.min(pages.length-1,spread+(dir==='next'?1:-1)));
+    if(target===spread)return;
     setDirection(dir);
-    setSpread(v=>Math.max(0,Math.min(pages.length-1,v+(dir==='next'?1:-1))));
+    setTurning(true);
+    window.setTimeout(()=>{setSpread(target);setTurning(false)},560);
   };
   const close=()=>{setOpen(false);setSpread(0);setDirection('next')};
   return <div className={`fieldbook-scene ${open?'fieldbook-open':''}`}>
@@ -120,7 +125,7 @@ function Brochure() {
       <span className="fieldbook-open-prompt">OPEN THE BOOK <ArrowUpRight size={17}/></span>
       <span className="fieldbook-cover-spine"/>
     </button> : <>
-      <div className={`fieldbook-spread turn-${direction}`} key={spread}>
+      <div className={`fieldbook-spread turn-${direction} ${turning ? "is-turning" : ""}`} key={spread}>
         <article className={`fieldbook-page fieldbook-page-left ${pages[spread][0].tone}`}>
           <span className="mono tiny">{pages[spread][0].tag}</span>
           <div className="fieldbook-page-art">{pages[spread][0].art}</div>
@@ -137,9 +142,9 @@ function Brochure() {
         </article>
       </div>
       <div className="fieldbook-controls">
-        <button onClick={()=>turn('prev')} disabled={spread===0} aria-label="Turn to previous pages"><ArrowUpRight className="fieldbook-prev-icon"/></button>
+        <button onClick={()=>turn('prev')} disabled={spread===0||turning} aria-label="Turn to previous pages"><ArrowUpRight className="fieldbook-prev-icon"/></button>
         <span className="mono tiny">SPREAD {String(spread+1).padStart(2,'0')} / 04</span>
-        <button onClick={()=>turn('next')} disabled={spread===pages.length-1} aria-label="Turn to next pages"><ArrowUpRight/></button>
+        <button onClick={()=>turn('next')} disabled={spread===pages.length-1||turning} aria-label="Turn to next pages"><ArrowUpRight/></button>
         <button className="fieldbook-close" onClick={close} aria-label="Close the book"><X size={16}/> CLOSE</button>
       </div>
     </>}
