@@ -232,7 +232,7 @@ function App() {
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>WHAT WE DO</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
+        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
@@ -312,14 +312,44 @@ function App() {
 
       <MoodUniverse/>
 
+
+      <section className="good-fit section-pad" id="good-fit">
+        <div className="section-kicker mono"><span>07 / THE RIGHT KIND OF CURIOUS</span><span>WHO WE MAKE THINGS FOR <Asterisk size={16}/></span></div>
+        <div className="fit-heading"><h2>Good ideas<br/>find <em>their people.</em></h2><p>MOOD is a creative concept for people and teams who want their next digital thing to feel a little less expected.</p></div>
+        <div className="fit-grid">
+          <article className="fit-card fit-business"><span className="mono tiny">FOR BUSINESSES + TEAMS</span><span className="fit-icon">↗</span><h3>Make your<br/>brand <em>feel alive.</em></h3><p>For teams shaping a new identity, refreshing a website or looking for a more distinctive way to show up.</p><a href="#contact">BRING US YOUR BIG IDEA <ArrowUpRight size={15}/></a></article>
+          <article className="fit-card fit-creators"><span className="mono tiny">FOR CREATORS + INDIVIDUALS</span><span className="fit-icon">✳</span><h3>Give that idea<br/>a <em>place to live.</em></h3><p>For independent makers, artists and curious minds with a project that deserves its own little world.</p><a href="#contact">LET'S EXPLORE IT <ArrowUpRight size={15}/></a></article>
+        </div>
+      </section>
+      <section className="faq section-pad" id="faq">
+        <div className="section-kicker mono"><span>08 / FAIR QUESTIONS</span><span>NO MYSTERY HERE <Asterisk size={16}/></span></div>
+        <div className="faq-layout"><div><h2>A few things<br/><em>you might wonder.</em></h2><p>Still curious? That's a good start.</p></div>
+          <div className="faq-list">
+            <details><summary>So, what exactly is MOOD?<Plus/></summary><p>MOOD is an experimental creative concept and digital playground. It explores how visual identity, design and frontend experiences can come together with a distinctive personality.</p></details>
+            <details><summary>Is MOOD a traditional agency?<Plus/></summary><p>Not quite. Think of it as a concept studio: a place to explore creative directions, showcase experiments and demonstrate what thoughtful digital making can look like.</p></details>
+            <details><summary>Who is this space for?<Plus/></summary><p>Both businesses and individual creators. Anyone with a story, a product or an idea that could use a more imaginative digital expression.</p></details>
+            <details><summary>Are the projects real client work?<Plus/></summary><p>The selected experiments shown here are concept projects, clearly presented as explorations rather than client commissions.</p></details>
+            <details><summary>Can I bring an idea to MOOD?<Plus/></summary><p>Absolutely. Use the contact section to start a conversation about the idea you have in mind.</p></details>
+          </div>
+        </div>
+      </section>
+
       <section className="contact section-pad" id="contact">
-        <div className="section-kicker mono"><span>07 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>09 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
         <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="#work">EXPLORE THE PLAYGROUND <ArrowUpRight/></a></div>
         <div className="contact-doodle contact-cat" aria-label="Smiling cat"><svg viewBox="0 0 220 200" role="img"><path d="M35 72 22 12 78 47Q110 31 142 47L198 12 185 75Q202 111 181 151 157 185 110 185 63 185 39 151 18 111 35 72Z" fill="#ffe45e" stroke="#241333" strokeWidth="8" strokeLinejoin="round"/><path d="M65 103q13-17 26 0M129 103q13-17 26 0" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/><path d="M101 119q9 9 18 0-9 18-18 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="3"/><path d="M110 133q-13 17-27 4m27-4q13 17 27 4" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/><path d="m35 122-25-7m27 23-26 5m174-21 25-7m-27 23 26 5" stroke="#241333" strokeWidth="5" strokeLinecap="round"/></svg></div>
       </section>
     </main>
 
-    <footer className="footer"><a href="#top" className="footer-logo">MOOD<span>®</span></a><div className="footer-mid"><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-end mono tiny"><span>© MOOD STUDIO 2025</span><span>MADE WITH A LITTLE FEELING ✳</span></div></footer>
+    <footer className="footer">
+      <div className="footer-main">
+        <div className="footer-brand"><a href="#top" className="footer-logo">MOOD<span>®</span></a><p>A little weird.<br/>A lot creative.</p><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span></div>
+        <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#process">Our process</a></div>
+        <div className="footer-column"><span className="mono tiny footer-label">THE MOOD WORLD</span><a href="#universe">Meet the mood-makers</a><a href="#good-fit">Who it's for</a><a href="#faq">Frequently asked</a><a href="#contact">Start a conversation</a></div>
+        <div className="footer-note"><span className="mono tiny footer-label">A SMALL REMINDER</span><p>Good ideas don't have to look like everything else.</p><a className="footer-contact-link" href="#contact">GOT SOMETHING IN MIND? <ArrowUpRight size={15}/></a></div>
+      </div>
+      <div className="footer-bottom"><span className="mono tiny">© {new Date().getFullYear()} MOOD — AN INDEPENDENT CREATIVE CONCEPT</span><span className="mono tiny">MADE WITH A LITTLE FEELING ✳</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
+    </footer>
     <div className="cursor-spark" style={{ left: cursor.x, top: cursor.y }} aria-hidden="true">✳</div>
   </div>;
 }
