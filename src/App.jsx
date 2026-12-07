@@ -192,7 +192,7 @@ function App() {
         <div className="work-heading"><h2>Made with<br/><em>intention.</em></h2><p>A peek at the kind of<br/>things we love making.</p></div>
         <div className="project-grid">{projects.map((project, i) => <article className="project-card" key={project.n}>
           <a className={`project-art ${project.tone}`} href="#contact" aria-label={`Discuss a project like ${project.name}`}>
-            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><div className="liquid-drips" aria-hidden="true"><i/><i/><i/><i/><i/></div><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
+            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><div className="slime-drip-layer" aria-hidden="true"><span className="slime-cap"/><i/><i/><i/><i/><i/><span className="slime-glint"/></div><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
