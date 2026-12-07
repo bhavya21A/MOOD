@@ -1258,3 +1258,25 @@
  .site-shell>.header .nav{top:100%;left:0;right:0}
 }
 @media(max-width:360px){.site-shell>.header{padding:0 4vw!important;gap:7px}.site-shell>.header .creator-entry{padding:8px 9px}.site-shell>.header .wordmark{font-size:23px}}
+
+
+/* MOOD identity mark — wordmark turns into a little face */
+.mood-logo{position:relative;display:inline-flex;align-items:baseline;gap:0;isolation:isolate;white-space:nowrap;line-height:.82;letter-spacing:-.105em;font-weight:950}
+.mood-logo .mood-letter{display:inline-block;position:relative;animation-duration:6.4s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+.mood-logo .mood-m{animation-name:mood-m-letter}
+.mood-logo .mood-o{animation-name:mood-o-letter}
+.mood-logo .mood-d{animation-name:mood-d-letter}
+.mood-logo-reg{font:9px 'DM Mono',monospace;letter-spacing:0;align-self:flex-start;margin-left:5px;animation:mood-reg 6.4s infinite}
+.mood-face-eyes{position:absolute;left:7%;top:23%;width:62%;height:30%;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:scale(.35);animation:mood-eyes 6.4s infinite;pointer-events:none}
+.mood-face-eyes:before,.mood-face-eyes:after{content:"";display:block;width:25%;aspect-ratio:1;border-radius:50%;background:currentColor}
+.mood-face-smile{position:absolute;left:17%;top:50%;width:66%;height:30%;border-bottom:clamp(3px,.12em,7px) solid currentColor;border-radius:0 0 60% 60%;opacity:0;transform:scaleX(.25) translateY(-8px);animation:mood-smile 6.4s infinite;pointer-events:none}
+@keyframes mood-m-letter{0%,34%,88%,100%{opacity:1;transform:translateY(0) scale(1)}43%,78%{opacity:0;transform:translateY(-8%) scale(.7)}}
+@keyframes mood-o-letter{0%,34%,88%,100%{opacity:1;transform:scale(1)}43%,78%{opacity:0;transform:scale(.25)}}
+@keyframes mood-d-letter{0%,34%,88%,100%{opacity:1;transform:translateY(0) scale(1)}43%,78%{opacity:0;transform:translateY(8%) scale(.65)}}
+@keyframes mood-eyes{0%,37%,84%,100%{opacity:0;transform:scale(.35)}47%,76%{opacity:1;transform:scale(1)}}
+@keyframes mood-smile{0%,37%,84%,100%{opacity:0;transform:scaleX(.25) translateY(-8px)}47%,76%{opacity:1;transform:scaleX(1) translateY(0)}}
+@keyframes mood-reg{0%,34%,88%,100%{opacity:1}43%,78%{opacity:0}}
+.wordmark .mood-logo{font:inherit;letter-spacing:-.105em}
+.creator-brand .mood-logo{font-size:35px}
+.footer-logo .mood-logo{font:inherit;letter-spacing:-.105em}
+@media(prefers-reduced-motion:reduce){.mood-logo .mood-letter,.mood-logo-reg,.mood-face-eyes,.mood-face-smile{animation:none!important}.mood-face-eyes,.mood-face-smile{display:none}}
