@@ -64,22 +64,25 @@ function BalloonDog({className=''}){return <BalloonCreature type="dog" className
 
 function MonsterPal({className=''}) {
   return <div className={`monster-pal ${className}`} aria-hidden="true">
-    <svg viewBox="0 0 220 190">
-      <ellipse cx="112" cy="174" rx="65" ry="9" fill="#241333" opacity=".16"/>
-      <path d="M42 111C27 83 42 43 76 34c15-20 48-23 67-7 31 3 49 31 39 60 13 27-2 59-28 66-21 19-58 15-75 1-29 2-49-17-37-43Z" fill="#7b55ff" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
-      <path d="M73 39 62 12l31 15M143 27l25-21 2 38" fill="#b8f34a" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
-      <ellipse cx="91" cy="83" rx="19" ry="25" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
-      <ellipse cx="143" cy="82" rx="19" ry="25" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
-      <circle cx="96" cy="87" r="7" fill="#241333"/><circle cx="138" cy="87" r="7" fill="#241333"/>
-      <path d="M100 119q15 17 31 0" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M51 115q-24 2-27 24m151-17q23 8 24 26" fill="none" stroke="#241333" strokeWidth="9" strokeLinecap="round"/>
-      <path d="M84 151q-8 17-20 22m76-20q9 17 22 19" fill="none" stroke="#241333" strokeWidth="10" strokeLinecap="round"/>
-      <path d="M66 54q12-12 24-8m47-7q13-5 23 5" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".7"/>
+    <svg viewBox="0 0 220 210">
+      <defs>
+        <linearGradient id="ghostGoo" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f2fff0"/><stop offset=".42" stopColor="#a9f1df"/><stop offset="1" stopColor="#65cbb9"/></linearGradient>
+        <linearGradient id="ghostShine" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#fff" stopOpacity=".9"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="112" cy="196" rx="55" ry="8" fill="#241333" opacity=".13"/>
+      <path d="M43 159C29 141 34 119 42 103 34 77 51 48 77 43 87 20 112 18 127 35 154 29 179 48 178 75 197 95 189 126 177 141 182 163 163 176 151 165 137 185 121 171 108 184 91 199 78 177 68 171 57 180 43 173 43 159Z" fill="url(#ghostGoo)" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
+      <path d="M70 49Q58 25 75 14Q94 25 91 42M142 38Q150 12 169 17Q176 35 158 51" fill="#a9f1df" stroke="#241333" strokeWidth="7" strokeLinejoin="round"/>
+      <ellipse cx="87" cy="91" rx="17" ry="23" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
+      <ellipse cx="143" cy="87" rx="14" ry="20" fill="#fff8e9" stroke="#241333" strokeWidth="5"/>
+      <ellipse cx="92" cy="97" rx="6" ry="9" fill="#241333"/><ellipse cx="147" cy="92" rx="5" ry="8" fill="#241333"/>
+      <path d="M104 126q14 13 29-2" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M57 66q10-12 23-9M133 52q12-8 22 1" fill="none" stroke="url(#ghostShine)" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M54 153q-9 17-20 9m119 3q8 15 20 5" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/>
+      <circle cx="63" cy="117" r="4" fill="#65cbb9"/><circle cx="165" cy="116" r="4" fill="#65cbb9"/>
     </svg>
-    <span>HEY, YOU!</span>
+    <span>BOO, BUT MAKE IT NICE</span>
   </div>;
 }
-
 function Brochure() {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
@@ -157,7 +160,6 @@ function App() {
     <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
       <BalloonCreature type="flower" color="pink" className="fixed-balloon fixed-balloon-left" label="Pop the pink balloon flower"/>
       <BalloonCreature type="giraffe" color="yellow" className="fixed-balloon fixed-balloon-right" label="Pop the yellow balloon giraffe"/>
-      <BalloonCreature type="dog" color="lilac" className="fixed-balloon fixed-balloon-low" label="Pop the lilac balloon dog"/>
     </div>
     <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" xChannelSelector="R" yChannelSelector="G" scale="18"/></filter></svg>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
@@ -178,7 +180,7 @@ function App() {
         </div>
         <div className="hero-sticker"><span>IDEAS</span><strong>WITH<br/>FEELING</strong><i>↘</i></div>
         <MonsterPal className="hero-monster" />
-        <div className="hero-cat" aria-hidden="true"><svg viewBox="0 0 120 112"><path d="M20 42 15 9 43 27Q60 20 77 27L105 9 100 44Q110 62 98 83 84 104 60 104 35 104 21 83 9 63 20 42Z" fill="#fff8e9" stroke="#241333" strokeWidth="5" strokeLinejoin="round"/><path d="M31 58q9-10 18 0M72 58q9-10 18 0" fill="none" stroke="#241333" strokeWidth="4" strokeLinecap="round"/><path d="M54 70q6 6 12 0-6 12-12 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="2"/><path d="M60 80q-7 11-15 3M60 80q7 11 15 3" fill="none" stroke="#241333" strokeWidth="3" strokeLinecap="round"/><path d="m18 70-13-3m15 12-14 3m94-12 13-3m-15 12 14 3" stroke="#241333" strokeWidth="2.5" strokeLinecap="round"/></svg><span>purr-fectly<br/>unexpected</span></div>
+        
         <div className="hero-bottom">
           <p>We turn curious thoughts into<br/><em>things worth feeling.</em></p>
           <a className="round-link" href="#about"><ArrowDown size={20}/><span>SCROLL A LITTLE</span></a>
