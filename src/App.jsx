@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useId } from 'react';
+import React, { useEffect, useState, useId, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'lucide-react';
 
 const projects = [
@@ -102,7 +102,24 @@ function Brochure() {
   </div>;
 }
 
-function App() {
+
+function DitherBurst(){
+  const canvasRef=useRef(null);
+  useEffect(()=>{
+    const canvas=canvasRef.current,host=canvas?.parentElement;
+    if(!canvas||!host)return;
+    const ctx=canvas.getContext('2d');
+    const colors=['#737495','#A9B68C','#C7D0A2','#D7E5A0','#554638','#E7DDC6'];
+    let particles=[],raf=0;
+    const resize=()=>{const r=host.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);};
+    const animate=()=>{raf=0;ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.055;p.vx*=.985;p.life--;ctx.globalAlpha=Math.min(1,p.life/18);ctx.fillStyle=p.color;ctx.fillRect(Math.round(p.x/p.size)*p.size,Math.round(p.y/p.size)*p.size,p.size,p.size);});ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animate);};
+    const burst=e=>{const r=host.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<54;i++){const angle=Math.random()*Math.PI*2,speed=1.2+Math.random()*5;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-1.2,size:2+Math.random()*5,life:34+Math.random()*28,color:colors[Math.floor(Math.random()*colors.length)]});}if(!raf)animate();};
+    resize();host.addEventListener('pointerenter',burst);host.addEventListener('click',burst);window.addEventListener('resize',resize);
+    return()=>{host.removeEventListener('pointerenter',burst);host.removeEventListener('click',burst);window.removeEventListener('resize',resize);if(raf)cancelAnimationFrame(raf);};
+  },[]);
+  return <canvas ref={canvasRef} className="dither-canvas" aria-hidden="true"/>;
+}
+\nfunction App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -118,7 +135,7 @@ function App() {
   }, []);
   const closeMenu = () => setMenuOpen(false);
   return <div className="site-shell">
-    <div className="grain" />
+    <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
       <BalloonCreature type="flower" color="pink" className="float-flower" label="Pop the floating pink balloon flower"/>
       <BalloonCreature type="giraffe" color="yellow" className="float-giraffe" label="Pop the floating yellow balloon giraffe"/>
@@ -175,7 +192,7 @@ function App() {
         <div className="work-heading"><h2>Made with<br/><em>intention.</em></h2><p>A peek at the kind of<br/>things we love making.</p></div>
         <div className="project-grid">{projects.map((project, i) => <article className="project-card" key={project.n}>
           <a className={`project-art ${project.tone}`} href="#contact" aria-label={`Discuss a project like ${project.name}`}>
-            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><span className="project-open"><ArrowUpRight/></span>
+            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
