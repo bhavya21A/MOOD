@@ -878,7 +878,7 @@
 .universe-info h3 span{font:12px 'DM Mono';vertical-align:top;letter-spacing:0}
 .universe-info>p{font-size:14px;line-height:1.6;max-width:340px;color:rgba(255,248,233,.8);min-height:68px}
 .universe-picker{display:flex;flex-direction:column;margin:28px 0 24px;border-top:1px solid rgba(255,248,233,.2)}
-.universe-picker button{display:grid;grid-template-columns:38px 1fr 30px;align-items:center;text-align:left;padding:13px 5px;border:0;border-bottom:1px solid rgba(255,248,233,.2);background:transparent;color:#fff8e9;font:600 16px inherit;cursor:pointer;transition:padding .25s,color .25s}
+.universe-picker button{display:grid;grid-template-columns:38px 1fr 30px;align-items:center;text-align:left;padding:13px 5px;border:0;border-bottom:1px solid rgba(255,248,233,.2);background:transparent;color:#fff8e9;font-size:16px;font-weight:600;cursor:pointer;transition:padding .25s,color .25s}
 .universe-picker button span{font:9px 'DM Mono';opacity:.55}
 .universe-picker button i{font-style:normal;color:#d6ff00}
 .universe-picker button.active{color:#d6ff00;padding-left:13px}
