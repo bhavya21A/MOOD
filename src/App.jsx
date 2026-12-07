@@ -160,7 +160,6 @@ function App() {
           <div className="hero-coordinate mono">26° / 80°<br/>GOOD VIBRATIONS</div>
         </div>
         <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
-        <div className="scroll-balloon-cluster" aria-label="A little balloon cluster near the scroll prompt"><BalloonCreature type="flower" color="pink" className="scroll-balloon-flower" label="Pop the pink balloon flower"/><BalloonCreature type="sword" color="aqua" className="scroll-balloon-sword" label="Pop the aqua balloon twist"/></div>
         <div className="hero-spark spark-one">✳</div><div className="hero-spark spark-two">✦</div>
       </section>
 
@@ -172,6 +171,7 @@ function App() {
           <div className="intro-heading"><span className="scribble">HELLO THERE!</span><h2>Not your<br/>usual <em>creative</em><br/>company.</h2></div>
           <div className="intro-copy"><p className="intro-lead">We're here for the <span>what ifs</span>, the why nots and the ideas that make you stop mid-scroll.</p><p>MOOD is an experimental creative studio mixing strategy, design and a healthy amount of curiosity. We like our thinking thoughtful, our visuals a little unexpected and our collaborations full of good energy.</p><a className="text-link" href="#contact">A LITTLE MORE ABOUT US <ArrowUpRight size={16}/></a></div>
         </div>
+        <BalloonCreature type="flower" color="pink" className="page-balloon page-balloon-left" label="Pop the pink balloon flower"/>
         <div className="intro-decoration"><span className="doodle-flower">✿</span><span className="doodle-caption mono">GROW WILD / STAY CURIOUS</span></div>
       </section>
 
@@ -191,6 +191,7 @@ function App() {
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
+        <BalloonCreature type="giraffe" color="yellow" className="page-balloon page-balloon-right" label="Pop the yellow balloon giraffe"/>
         <p className="work-note mono">A FEW IMAGINARY CASE STUDIES. REAL CREATIVE ENERGY.</p>
       </section>
 
@@ -198,6 +199,7 @@ function App() {
         <div className="section-kicker mono"><span>04 / THE GOOD STUFF</span><span>WHAT WE BRING TO THE TABLE <Asterisk size={16}/></span></div>
         <div className="services-top"><h2>Many hats.<br/><em>One mood.</em></h2><div className="services-aside"><span className="services-flower">✳</span><p>Big-picture thinkers.<br/>Detail-obsessed makers.<br/>Professional idea people.</p></div></div>
         <div className="service-list">{services.map(([n, title, desc]) => <details className="service-item" key={n}><summary><span className="mono tiny">{n}</span><h3>{title}</h3><span className="service-plus"><Plus/></span></summary><p>{desc}</p></details>)}</div>
+        <BalloonCreature type="sword" color="aqua" className="page-balloon page-balloon-low" label="Pop the aqua balloon twist"/>
       </section>
 
       <section className="manifesto">
