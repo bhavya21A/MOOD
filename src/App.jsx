@@ -238,7 +238,7 @@ function CreatorSpace({ user, onSignOut }) {
   const submitBrief=(e)=>{e.preventDefault();setBriefSent(true)};
   return <div className="creator-app" id="creator-space">
     <aside className="creator-sidebar">
-      <button className="creator-brand" onClick={()=>setActiveId(boards[0]?.id)}><MoodLogo/><small>CREATOR SPACE</small></button>
+      <button className="creator-brand" onClick={()=>setActiveId(boards[0]?.id)}>m o o d <span>®</span><small>CREATOR SPACE</small></button>
       <div className="creator-side-label">WORKSPACE</div>
       <button className="creator-side-link active"><LayoutGrid size={17}/> My boards</button>
       <button className="creator-side-link" onClick={()=>setBriefOpen(true)}><Type size={17}/> Project brief</button>
@@ -273,7 +273,6 @@ function CreatorSpace({ user, onSignOut }) {
     </main>
   </div>;
 }
-function MoodLogo({className=''}){return <span className={`mood-logo ${className}`} aria-label="MOOD"><span className="mood-letter mood-m">m</span><span className="mood-letter mood-o mood-o-one">o</span><span className="mood-letter mood-o mood-o-two">o</span><span className="mood-letter mood-d">d</span><span className="mood-face-eyes" aria-hidden="true"/><span className="mood-face-smile" aria-hidden="true"/><span className="mood-logo-reg">®</span></span>;}
 function LinkIconFallback(){return <span className="creator-link-symbol">↗</span>;}
 
 function App() {
@@ -311,7 +310,7 @@ function App() {
     <div className="reading-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
     <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" xChannelSelector="R" yChannelSelector="G" scale="18"/></filter></svg>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
-      <a href="#top" className="wordmark" onClick={closeMenu}><MoodLogo/></a>
+      <a href="#top" className="wordmark" onClick={closeMenu}>m o o d <span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
         <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#toolkit" onClick={closeMenu}>TOOLKIT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
@@ -462,7 +461,7 @@ function App() {
 
     <footer className="footer">
       <div className="footer-main">
-        <div className="footer-brand"><a href="#top" className="footer-logo"><MoodLogo/></a><p>A little weird.<br/>A lot creative.</p><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span></div>
+        <div className="footer-brand"><a href="#top" className="footer-logo">MOOD<span>®</span></a><p>A little weird.<br/>A lot creative.</p><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span></div>
         <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#craft">The craft behind it</a><a href="#toolkit">The MOOD toolkit</a><a href="#process">Our process</a></div>
         <div className="footer-column"><span className="mono tiny footer-label">THE MOOD WORLD</span><a href="#universe">Meet the mood-makers</a><a href="#good-fit">Who it's for</a><a href="#faq">Frequently asked</a><a href="#contact">Start a conversation</a></div>
         <div className="footer-note"><span className="mono tiny footer-label">A SMALL REMINDER</span><p>Good ideas don't have to look like everything else.</p><a className="footer-contact-link" href="#contact">GOT SOMETHING IN MIND? <ArrowUpRight size={15}/></a></div>
