@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useId, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles, ImagePlus, LayoutGrid, Palette, Printer, Share2, Users, LogOut, StickyNote, Type, Trash2, Check, ArrowLeft } from 'lucide-react';
 
 const projects = [
   { n: '01', name: 'Soft rebellion', type: 'IDENTITY / ART DIRECTION', year: '2025', tone: 'project-lilac', shape: '✳', desc: 'A little louder. A lot more human.', visual: 'SR', brief: 'Create a visual identity for a modern community brand that wants to feel expressive without becoming inaccessible.', direction: 'Build a confident, human identity around expressive type, a flexible graphic mark and a colour system that can shift between bold and warm.', deliverables: ['Brand personality and positioning', 'Logo and visual identity direction', 'Colour and typography system', 'Sample social and digital applications'], focus: 'Making a distinctive identity feel coherent across every touchpoint.' },
@@ -207,8 +207,81 @@ function MoodUniverse(){
  </section>;
 }
 
+
+function CreatorSpace({ user, onSignOut }) {
+  const [boards,setBoards]=useState(()=>{try{return JSON.parse(localStorage.getItem('mood-creator-boards')||'null')||[{id:'board-wild',title:'A little visual rebellion',description:'Colour, texture and ideas worth keeping.',items:[{id:'sample-1',kind:'note',text:'A visual world should feel like a place, not just a palette.',color:'#dfff78'},{id:'sample-2',kind:'swatch',color:'#7652ff',name:'Electric lilac'},{id:'sample-3',kind:'swatch',color:'#ff8bc9',name:'Bubblegum pink'},{id:'sample-4',kind:'note',text:'Start with a feeling. Then find the shapes, type and details that express it.',color:'#ded1ff'}]}]}catch{return []}});
+  const [activeId,setActiveId]=useState('board-wild');
+  const [newBoard,setNewBoard]=useState('');
+  const [imageUrl,setImageUrl]=useState('');
+  const [noteText,setNoteText]=useState('');
+  const [inviteEmail,setInviteEmail]=useState('');
+  const [invites,setInvites]=useState([]);
+  const [briefOpen,setBriefOpen]=useState(false);
+  const [brief,setBrief]=useState({name:'',type:'Brand identity',goal:'',audience:'',feeling:''});
+  const [briefSent,setBriefSent]=useState(false);
+  const [toast,setToast]=useState('');
+  const [dragId,setDragId]=useState(null);
+  const active=boards.find(b=>b.id===activeId)||boards[0];
+  useEffect(()=>{try{localStorage.setItem('mood-creator-boards',JSON.stringify(boards))}catch{setToast('Storage is full. Try smaller image files.')}},[boards]);
+  const notify=(message)=>{setToast(message);window.setTimeout(()=>setToast(''),2600)};
+  const updateItems=(items)=>setBoards(prev=>prev.map(b=>b.id===active?.id?{...b,items}:b));
+  const addBoard=(e)=>{e.preventDefault();const title=newBoard.trim();if(!title)return;const board={id:'board-'+Date.now(),title,description:'A fresh space for a new direction.',items:[]};setBoards(prev=>[board,...prev]);setActiveId(board.id);setNewBoard('');notify('Your new board is ready.')};
+  const addItem=(item)=>{if(!active)return;updateItems([...(active.items||[]),{...item,id:'item-'+Date.now()+Math.random().toString(16).slice(2)}])};
+  const addImageUrl=(e)=>{e.preventDefault();if(!imageUrl.trim())return;addItem({kind:'image',src:imageUrl.trim(),caption:'Visual reference'});setImageUrl('');notify('Image added to your board.')};
+  const uploadFiles=(files)=>Array.from(files||[]).filter(file=>file.type.startsWith('image/')).forEach(file=>{const reader=new FileReader();reader.onload=()=>addItem({kind:'image',src:reader.result,caption:file.name});reader.readAsDataURL(file)});
+  const addNote=(e)=>{e.preventDefault();if(!noteText.trim())return;addItem({kind:'note',text:noteText.trim(),color:'#fff0d9'});setNoteText('');notify('Note pinned to your board.')};
+  const addSwatch=(color)=>addItem({kind:'swatch',color,name:'New colour'});
+  const removeItem=(id)=>updateItems(active.items.filter(item=>item.id!==id));
+  const reorder=(targetId)=>{if(!dragId||dragId===targetId)return;const items=[...active.items];const from=items.findIndex(i=>i.id===dragId),to=items.findIndex(i=>i.id===targetId);if(from<0||to<0)return;const [moved]=items.splice(from,1);items.splice(to,0,moved);updateItems(items);setDragId(null)};
+  const invite=(e)=>{e.preventDefault();if(!inviteEmail.trim())return;setInvites(prev=>[...prev,inviteEmail.trim()]);setInviteEmail('');notify('Invite added to this demo team list.')};
+  const share=async()=>{const url=window.location.href.split('#')[0]+'#creator-space/'+active?.id;try{await navigator.clipboard.writeText(url);notify('Board link copied. Connect a backend to enable real team access.')}catch{notify('Copy is unavailable in this browser.')}};
+  const submitBrief=(e)=>{e.preventDefault();setBriefSent(true)};
+  return <div className="creator-app" id="creator-space">
+    <aside className="creator-sidebar">
+      <button className="creator-brand" onClick={()=>setActiveId(boards[0]?.id)}>MOOD<span>®</span><small>CREATOR SPACE</small></button>
+      <div className="creator-side-label">WORKSPACE</div>
+      <button className="creator-side-link active"><LayoutGrid size={17}/> My boards</button>
+      <button className="creator-side-link" onClick={()=>setBriefOpen(true)}><Type size={17}/> Project brief</button>
+      <div className="creator-side-label creator-boards-label">YOUR BOARDS <span>{boards.length}</span></div>
+      <div className="creator-board-list">{boards.map(board=><button key={board.id} className={active?.id===board.id?'creator-board-link selected':'creator-board-link'} onClick={()=>setActiveId(board.id)}><span className="creator-board-dot"/> {board.title}</button>)}</div>
+      <form className="creator-new-board" onSubmit={addBoard}><input aria-label="New board name" value={newBoard} onChange={e=>setNewBoard(e.target.value)} placeholder="Name a new board…"/><button aria-label="Create board" type="submit"><Plus size={17}/></button></form>
+      <div className="creator-sidebar-bottom"><span className="creator-avatar">{(user.name||user.email||'C').slice(0,1).toUpperCase()}</span><div><strong>{user.name||'Creator'}</strong><small>{user.email}</small></div><button onClick={onSignOut} title="Sign out" aria-label="Sign out"><LogOut size={17}/></button></div>
+    </aside>
+    <main className="creator-main">
+      <header className="creator-topbar"><div><span className="creator-eyebrow">YOUR PRIVATE CREATIVE CORNER</span><h1>Make room for <em>ideas.</em></h1></div><div className="creator-top-actions"><button className="creator-brief-button" onClick={()=>setBriefOpen(true)}>NEW PROJECT BRIEF <ArrowUpRight size={15}/></button><button className="creator-signout-mobile" onClick={onSignOut}><LogOut size={16}/></button></div></header>
+      <section className="creator-welcome"><div><span className="creator-eyebrow">GOOD TO SEE YOU, {((user.name||'CREATOR').split(' ')[0]).toUpperCase()} ✳</span><h2>What's the <em>feeling</em> today?</h2><p>Collect references, pin down a direction and let the good ideas find each other.</p></div><div className="creator-welcome-mark">✳</div></section>
+      <div className="creator-board-heading"><div><span className="creator-eyebrow">CURRENT CANVAS</span><h2>{active?.title||'Your first moodboard'}</h2><p>{active?.description||'Start collecting the pieces of an idea.'}</p></div><div className="creator-board-actions"><button onClick={share}><Share2 size={16}/> SHARE</button><button onClick={()=>window.print()}><Printer size={16}/> PRINT / PDF</button></div></div>
+      <section className="creator-tools">
+        <form className="creator-tool-form creator-image-form" onSubmit={addImageUrl}><LinkIconFallback/><input aria-label="Image URL" value={imageUrl} onChange={e=>setImageUrl(e.target.value)} placeholder="Paste an image URL…"/><button type="submit">ADD IMAGE</button></form>
+        <label className="creator-upload"><ImagePlus size={17}/> UPLOAD IMAGES<input type="file" accept="image/*" multiple onChange={e=>uploadFiles(e.target.files)}/></label>
+        <form className="creator-tool-form creator-note-form" onSubmit={addNote}><StickyNote size={17}/><input aria-label="Sticky note text" value={noteText} onChange={e=>setNoteText(e.target.value)} placeholder="Write a quick note…"/><button type="submit">PIN NOTE</button></form>
+        <div className="creator-palette-tool"><Palette size={17}/><span>QUICK COLOUR</span>{['#d6ff00','#7652ff','#ff5d5d','#ff9bd2','#b7d4ff','#241333'].map(c=><button key={c} style={{background:c}} onClick={()=>addSwatch(c)} aria-label={'Add colour '+c}/>)}</div>
+      </section>
+      <div className="creator-canvas-meta"><span>{active?.items?.length||0} PIECES ON THIS BOARD</span><span>DRAG CARDS TO REARRANGE ↗</span></div>
+      <section className="creator-canvas" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();uploadFiles(e.dataTransfer.files)}}>
+        {active?.items?.length?active.items.map((item,index)=><article key={item.id} className={'creator-piece creator-piece-'+item.kind} draggable onDragStart={()=>setDragId(item.id)} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.stopPropagation();reorder(item.id)}} onDragEnd={()=>setDragId(null)}>
+          <button className="creator-piece-remove" onClick={()=>removeItem(item.id)} aria-label="Remove item"><Trash2 size={14}/></button>
+          {item.kind==='image'?<><img src={item.src} alt={item.caption||'Moodboard reference'}/><span className="creator-piece-caption">{item.caption}</span></>:item.kind==='swatch'?<><div className="creator-swatch" style={{background:item.color}}/><span className="creator-piece-caption">{item.name||'Colour note'} · {item.color}</span></>:<div className="creator-sticky" style={{background:item.color||'#fff0d9'}}><span>✳ NOTE TO SELF</span><p>{item.text}</p></div>}
+          <span className="creator-piece-index">{String(index+1).padStart(2,'0')}</span>
+        </article>):<div className="creator-empty"><span>✳</span><h3>Your canvas is a blank page.</h3><p>Upload a few images, paste a reference link, pin a note or add a colour swatch to get the ideas moving.</p><label className="creator-empty-upload">ADD YOUR FIRST IMAGES<input type="file" accept="image/*" multiple onChange={e=>uploadFiles(e.target.files)}/></label></div>}
+      </section>
+      <section className="creator-team-strip"><div className="creator-team-icon"><Users size={21}/></div><div><strong>Good ideas get better together.</strong><p>Invite a teammate to review this direction. Team invitations are shown in this frontend demo.</p></div><form onSubmit={invite}><input type="email" required value={inviteEmail} onChange={e=>setInviteEmail(e.target.value)} placeholder="teammate@email.com"/><button type="submit">ADD TEAMMATE <Plus size={14}/></button></form></section>
+      {invites.length>0&&<div className="creator-invite-list"><span>TEAM LIST</span>{invites.map(email=><span key={email}><Check size={13}/> {email}</span>)}</div>}
+      {briefOpen&&<div className="creator-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget){setBriefOpen(false);setBriefSent(false)}}}><section className="creator-brief-modal" role="dialog" aria-modal="true" aria-labelledby="creator-brief-title"><button className="creator-modal-close" onClick={()=>{setBriefOpen(false);setBriefSent(false)}} aria-label="Close"><X/></button>{briefSent?<div className="creator-brief-success"><span>✳</span><h2>Brief <em>received.</em></h2><p>Your project brief has been submitted in this demo workspace. Connect storage or a team backend to share it across accounts.</p><button onClick={()=>{setBriefOpen(false);setBriefSent(false);setBrief({name:'',type:'Brand identity',goal:'',audience:'',feeling:''})}}>BACK TO THE BOARD</button></div>:<><span className="creator-eyebrow">LET'S GIVE THE IDEA A SHAPE</span><h2 id="creator-brief-title">Start with a <em>feeling.</em></h2><p>Tell us a little about what you're imagining.</p><form className="creator-brief-form" onSubmit={submitBrief}><label>PROJECT NAME<input required value={brief.name} onChange={e=>setBrief({...brief,name:e.target.value})} placeholder="A name for this idea"/></label><label>WHAT ARE YOU MAKING?<select value={brief.type} onChange={e=>setBrief({...brief,type:e.target.value})}><option>Brand identity</option><option>Website / digital experience</option><option>Campaign / content</option><option>Personal creative project</option><option>Something else</option></select></label><label>WHAT SHOULD IT DO?<textarea required value={brief.goal} onChange={e=>setBrief({...brief,goal:e.target.value})} placeholder="The idea, the problem, the big what-if…"/></label><div className="creator-brief-two"><label>WHO IS IT FOR?<input value={brief.audience} onChange={e=>setBrief({...brief,audience:e.target.value})} placeholder="The people you have in mind"/></label><label>WHAT SHOULD IT FEEL LIKE?<input value={brief.feeling} onChange={e=>setBrief({...brief,feeling:e.target.value})} placeholder="Bold, calm, curious…"/></label></div><button className="creator-submit-brief" type="submit">SUBMIT THE BRIEF <ArrowUpRight size={16}/></button></form></>}</section></div>}
+      {toast&&<div className="creator-toast" role="status">{toast}</div>}
+      <footer className="creator-footer"><span>MOOD® — MAKE ROOM FOR THE UNEXPECTED.</span><button onClick={onSignOut}>SIGN OUT <LogOut size={14}/></button></footer>
+    </main>
+  </div>;
+}
+function LinkIconFallback(){return <span className="creator-link-symbol">↗</span>;}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('signin');
+  const [creatorUser, setCreatorUser] = useState(null);
+  const [authForm, setAuthForm] = useState({name:'',email:'',password:''});
+  const [authError, setAuthError] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
@@ -227,6 +300,8 @@ function App() {
     return () => window.removeEventListener('pointermove', move);
   }, []);
   const closeMenu = () => setMenuOpen(false);
+  const submitAuth = (e) => { e.preventDefault(); setAuthError(''); if(!authForm.email.trim() || !authForm.password.trim() || (authMode==='signup' && !authForm.name.trim())) { setAuthError('Please complete every required field.'); return; } setCreatorUser({name:authForm.name.trim()||authForm.email.split('@')[0],email:authForm.email.trim()}); setSignInOpen(false); setAuthForm({name:'',email:'',password:''}); };
+  if(creatorUser) return <CreatorSpace user={creatorUser} onSignOut={()=>setCreatorUser(null)}/>;
   return <div className="site-shell">
     <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
       <BalloonCreature type="flower" color="pink" className="fixed-balloon fixed-balloon-left" label="Pop the pink balloon flower"/>
@@ -240,6 +315,7 @@ function App() {
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
         <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#toolkit" onClick={closeMenu}>TOOLKIT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
+      <button className="creator-entry" onClick={()=>{setAuthMode('signin');setSignInOpen(true)}}>CREATOR SPACE <ArrowUpRight size={14}/></button>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
 
@@ -392,6 +468,8 @@ function App() {
       </div>
       <div className="footer-bottom"><span className="mono tiny">© {new Date().getFullYear()} MOOD — AN INDEPENDENT CREATIVE CONCEPT</span><span className="mono tiny">MADE WITH A LITTLE FEELING ✳</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
     </footer>
+
+    {signInOpen&&<div className="mood-auth-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSignInOpen(false)}}><section className="mood-auth-modal" role="dialog" aria-modal="true" aria-labelledby="mood-auth-title"><button className="mood-auth-close" onClick={()=>setSignInOpen(false)} aria-label="Close sign in"><X/></button><div className="mood-auth-mark">M<span>®</span></div><span className="mono tiny">A LITTLE SPACE FOR BIG IDEAS</span><h2 id="mood-auth-title">{authMode==='signin'?<>Your ideas deserve<br/><em>a space.</em></>:<>Come on in,<br/><em>creator.</em></>}</h2><p>{authMode==='signin'?'Sign in to return to your boards and creative experiments.':'Create a demo creator profile and start your first moodboard.'}</p><form onSubmit={submitAuth}>{authMode==='signup'&&<label>YOUR NAME<input required value={authForm.name} onChange={e=>setAuthForm({...authForm,name:e.target.value})} placeholder="What should we call you?"/></label>}<label>EMAIL ADDRESS<input required type="email" value={authForm.email} onChange={e=>setAuthForm({...authForm,email:e.target.value})} placeholder="you@example.com"/></label><label>PASSWORD<input required type="password" minLength="4" value={authForm.password} onChange={e=>setAuthForm({...authForm,password:e.target.value})} placeholder="At least 4 characters"/></label>{authError&&<span className="mood-auth-error">{authError}</span>}<button className="mood-auth-submit" type="submit">{authMode==='signin'?'ENTER MOOD':'CREATE MY SPACE'} <ArrowUpRight size={17}/></button></form><button className="mood-auth-switch" onClick={()=>{setAuthMode(authMode==='signin'?'signup':'signin');setAuthError('')}}>{authMode==='signin'?"New to MOOD? Create an account":"Already have a space? Sign in"}</button><span className="mood-auth-demo">FRONTEND DEMO · NO REAL ACCOUNT OR PASSWORD IS CREATED</span></section></div>}
     <div className="cursor-spark" style={{ left: cursor.x, top: cursor.y }} aria-hidden="true">✳</div>
   </div>;
 }
