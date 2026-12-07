@@ -241,3 +241,13 @@
  .float-dog{top:76%!important;left:2%!important;width:82px!important}
  .float-sword{top:9%!important;right:14%!important}
 }
+
+/* MOOD effects: living liquid visuals + interactive dither particles */
+.effect-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.hero .balloon-dog-hero svg{filter:url(#mood-liquid);transition:filter .35s ease}
+.hero .balloon-dog-hero:hover svg{filter:url(#mood-liquid) drop-shadow(0 8px 12px rgba(85,70,56,.16))}
+.project-art{isolation:isolate;overflow:hidden}
+.dither-canvas{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.project-art .project-number,.project-art .project-shape,.project-art .project-visual,.project-art .project-open{position:relative;z-index:2}
+@media(hover:none){.dither-canvas{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .balloon-dog-hero svg{filter:none!important}}
