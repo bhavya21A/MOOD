@@ -84,45 +84,68 @@ function MonsterPal({className=''}) {
   </div>;
 }
 function Brochure() {
-  const [open, setOpen] = useState(false);
-  const [page, setPage] = useState(0);
-  const pages = [
-    { eyebrow: 'A LITTLE ABOUT US', title: <>We make<br/><em>good things</em><br/>happen.</>, copy: 'MOOD is an independent creative studio for curious people, brave ideas and brands with something to say.', color: 'brochure-cover' },
-    { eyebrow: 'OUR POINT OF VIEW', title: <>Feeling is<br/>the <em>strategy.</em></>, copy: 'We believe the best work starts with a feeling. A tiny spark, a big question, an idea that refuses to sit still.', color: 'brochure-inside-lilac' },
-    { eyebrow: 'WHAT WE BRING', title: <>A little bit<br/>of <em>everything.</em></>, copy: 'Brand identities, digital experiences, campaigns and unexpected collaborations. Thoughtful by design. Playful by nature.', color: 'brochure-inside-green' },
-    { eyebrow: 'THE GOOD PART', title: <>Let’s make<br/><em>something</em><br/>matter.</>, copy: 'Have a half-formed idea? A fully formed dream? We would love to hear about it.', color: 'brochure-back' }
+  const [open,setOpen]=useState(false);
+  const [spread,setSpread]=useState(0);
+  const [direction,setDirection]=useState('next');
+  const pages=[
+    [
+      {tag:'01 / WHO WE ARE',title:<>A creative<br/><em>playground.</em></>,copy:'MOOD is a concept studio exploring the space where design, technology and imagination meet.',art:'✳',tone:'book-lilac'},
+      {tag:'02 / WHAT WE BELIEVE',title:<>Feeling is<br/>the <em>starting point.</em></>,copy:'Good ideas should make you curious, make you smile, or make you see something familiar in a new way.',art:'✿',tone:'book-lime'}
+    ],
+    [
+      {tag:'03 / WHAT WE CREATE',title:<>Worlds with<br/><em>personality.</em></>,copy:'Brand identities, playful websites, digital experiences, campaigns and experiments that invite people in.',art:'◎',tone:'book-coral'},
+      {tag:'04 / HOW WE WORK',title:<>Think it.<br/><em>Make it real.</em></>,copy:'We explore the question, shape the idea, design the details, build the experience and keep making it better.',art:'↗',tone:'book-paper'}
+    ],
+    [
+      {tag:'05 / THE MOOD UNIVERSE',title:<>A little weird.<br/><em>On purpose.</em></>,copy:'Meet curious characters, tactile interactions, unexpected colour and tiny details made to be discovered.',art:'☻',tone:'book-aqua'},
+      {tag:'06 / WHO IT IS FOR',title:<>For the<br/><em>idea people.</em></>,copy:'For businesses with a story to tell, creators with a world to share, and anyone who thinks a little differently.',art:'✳',tone:'book-pink'}
+    ],
+    [
+      {tag:'07 / YOUR TURN',title:<>Got an idea<br/><em>stirring?</em></>,copy:'Bring the half-formed thought, the big what-if or the beautifully strange brief. This is where we start imagining.',art:'↗',tone:'book-lime'},
+      {tag:'BACK COVER',title:<>MAKE SOME<br/><em>MOOD.</em></>,copy:'An independent creative concept. Built with curiosity, colour and a little bit of chaos.',art:'M®',tone:'book-cover-back'}
+    ]
   ];
-  const next = () => setPage(p => (p + 1) % pages.length);
-  return <div className={`brochure-scene ${open ? 'is-open' : ''}`}>
-    <div className="brochure-shadow" />
-    <div className="brochure">
-      <div className={`brochure-panel brochure-left ${open ? 'visible' : ''}`}>
-        <span className="mono tiny">{open ? pages[(page + 3) % 4].eyebrow : 'THE MOOD MANIFESTO'}</span>
-        <div className="brochure-left-art">✳</div>
-        <p>{open ? pages[(page + 3) % 4].copy : 'Curiosity first. Good energy always. Never boring.'}</p>
-        <span className="mono tiny">MOOD® — EST. WITH FEELING</span>
+  const turn=(dir)=>{
+    setDirection(dir);
+    setSpread(v=>Math.max(0,Math.min(pages.length-1,v+(dir==='next'?1:-1))));
+  };
+  const close=()=>{setOpen(false);setSpread(0);setDirection('next')};
+  return <div className={`fieldbook-scene ${open?'fieldbook-open':''}`}>
+    <div className="fieldbook-shadow"/>
+    {!open ? <button className="fieldbook-closed" onClick={()=>setOpen(true)} aria-label="Open the MOOD field guide">
+      <span className="fieldbook-cover-kicker">THE CREATIVE FIELD GUIDE · VOL. 01</span>
+      <span className="fieldbook-cover-title">MOOD<em>®</em></span>
+      <span className="fieldbook-cover-art">✳</span>
+      <span className="fieldbook-cover-line">A LITTLE WEIRD. A LOT CREATIVE.</span>
+      <span className="fieldbook-open-prompt">OPEN THE BOOK <ArrowUpRight size={17}/></span>
+      <span className="fieldbook-cover-spine"/>
+    </button> : <>
+      <div className={`fieldbook-spread turn-${direction}`} key={spread}>
+        <article className={`fieldbook-page fieldbook-page-left ${pages[spread][0].tone}`}>
+          <span className="mono tiny">{pages[spread][0].tag}</span>
+          <div className="fieldbook-page-art">{pages[spread][0].art}</div>
+          <h3>{pages[spread][0].title}</h3>
+          <p>{pages[spread][0].copy}</p>
+          <span className="fieldbook-page-number mono">{String(spread*2+1).padStart(2,'0')}</span>
+        </article>
+        <article className={`fieldbook-page fieldbook-page-right ${pages[spread][1].tone}`}>
+          <span className="mono tiny">{pages[spread][1].tag}</span>
+          <div className="fieldbook-page-art">{pages[spread][1].art}</div>
+          <h3>{pages[spread][1].title}</h3>
+          <p>{pages[spread][1].copy}</p>
+          <span className="fieldbook-page-number mono">{String(spread*2+2).padStart(2,'0')}</span>
+        </article>
       </div>
-      <div className={`brochure-panel brochure-main ${pages[page].color} `}>
-        <span className="mono tiny">{pages[page].eyebrow}</span>
-        <h3>{pages[page].title}</h3>
-        <p>{pages[page].copy}</p>
-        <div className="brochure-stamp">M<br/>®</div>
-        <div className="brochure-controls">
-          <button onClick={next} aria-label="Next brochure panel"><ArrowUpRight size={18}/></button>
-          <span className="mono tiny">{String(page + 1).padStart(2, '0')} / 04</span>
-        </div>
+      <div className="fieldbook-controls">
+        <button onClick={()=>turn('prev')} disabled={spread===0} aria-label="Turn to previous pages"><ArrowUpRight className="fieldbook-prev-icon"/></button>
+        <span className="mono tiny">SPREAD {String(spread+1).padStart(2,'0')} / 04</span>
+        <button onClick={()=>turn('next')} disabled={spread===pages.length-1} aria-label="Turn to next pages"><ArrowUpRight/></button>
+        <button className="fieldbook-close" onClick={close} aria-label="Close the book"><X size={16}/> CLOSE</button>
       </div>
-      <button className="brochure-flap" onClick={() => { setOpen(!open); setPage(0); }} aria-label={open ? 'Fold brochure' : 'Unfold brochure'}>
-        <span className="mono tiny">CLICK TO {open ? 'FOLD' : 'UNFOLD'}</span>
-        <strong>MOOD<span>®</span></strong>
-        <span className="flap-star">✳</span>
-        <span className="flap-bottom">A CREATIVE STUDIO FOR THE FEELING-LED.</span>
-      </button>
-    </div>
-    <div className="brochure-hint"><span className="hint-dot"/> {open ? 'Explore the panels — tap the arrow' : 'A tiny introduction, folded with love. Open me.'}</div>
+    </>}
+    <div className="fieldbook-hint"><span className="hint-dot"/>{open?'Turn the pages to explore. Close the book whenever you like.':'One cover. A whole little world inside. Click to open.'}</div>
   </div>;
 }
-
 
 function DitherBurst(){
   const canvasRef=useRef(null);
@@ -197,16 +220,16 @@ function App() {
         <div className="section-kicker mono"><span>01 / THE INTRODUCTION</span><span>PLEASE, COME ON IN <Asterisk size={16}/></span></div>
         <div className="intro-grid">
           <div className="intro-heading"><span className="scribble">HELLO THERE!</span><h2>Not your<br/>usual <em>creative</em><br/>company.</h2></div>
-          <div className="intro-copy"><p className="intro-lead">We're here for the <span>what ifs</span>, the why nots and the ideas that make you stop mid-scroll.</p><p>MOOD is an experimental creative studio mixing strategy, design and a healthy amount of curiosity. We like our thinking thoughtful, our visuals a little unexpected and our collaborations full of good energy.</p><a className="text-link" href="#contact">A LITTLE MORE ABOUT US <ArrowUpRight size={16}/></a></div>
+          <div className="intro-copy"><p className="intro-lead">We're here for the <span>what ifs</span>, the why nots and the ideas that make you stop mid-scroll.</p><p>MOOD is an experimental creative concept exploring the meeting point of design, technology and imagination. A playground for visual identities, digital experiences and ideas with personality.</p><a className="text-link" href="#contact">A LITTLE MORE ABOUT US <ArrowUpRight size={16}/></a></div>
         </div>
         <div className="intro-decoration"><span className="doodle-flower">✿</span><span className="doodle-caption mono">GROW WILD / STAY CURIOUS</span></div>
       </section>
 
       <section className="brochure-section">
-        <div className="section-kicker mono"><span>02 / THE FOLDED EDITION</span><span>OPEN UP A LITTLE <Asterisk size={16}/></span></div>
-        <div className="brochure-heading"><h2>A small studio.<br/><em>A big fold-out</em><br/>personality.</h2><p>Some things are better<br/>when you open them.</p></div>
+        <div className="section-kicker mono"><span>02 / THE MOOD FIELD GUIDE</span><span>TURN A PAGE <Asterisk size={16}/></span></div>
+        <div className="brochure-heading"><h2>One little book.<br/><em>A whole mood</em><br/>inside.</h2><p>A pocket-sized introduction<br/>to our creative universe.</p></div>
         <Brochure/>
-        <div className="brochure-foot mono"><span>FOUR PANELS. MANY FEELINGS.</span><span>INTERACTION IS THE POINT ↗</span></div>
+        <div className="brochure-foot mono"><span>EIGHT PAGES. MANY FEELINGS.</span><span>TAKE YOUR TIME ↗</span></div>
       </section>
 
       <section className="work section-pad" id="work">
@@ -235,7 +258,7 @@ function App() {
 
       <section className="contact section-pad" id="contact">
         <div className="section-kicker mono"><span>05 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
-        <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="mailto:hello@mood.studio">TELL US EVERYTHING <ArrowUpRight/></a></div>
+        <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="#work">EXPLORE THE PLAYGROUND <ArrowUpRight/></a></div>
         <div className="contact-doodle contact-cat" aria-label="Smiling cat"><svg viewBox="0 0 220 200" role="img"><path d="M35 72 22 12 78 47Q110 31 142 47L198 12 185 75Q202 111 181 151 157 185 110 185 63 185 39 151 18 111 35 72Z" fill="#ffe45e" stroke="#241333" strokeWidth="8" strokeLinejoin="round"/><path d="M65 103q13-17 26 0M129 103q13-17 26 0" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/><path d="M101 119q9 9 18 0-9 18-18 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="3"/><path d="M110 133q-13 17-27 4m27-4q13 17 27 4" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/><path d="m35 122-25-7m27 23-26 5m174-21 25-7m-27 23 26 5" stroke="#241333" strokeWidth="5" strokeLinecap="round"/></svg></div>
       </section>
     </main>
