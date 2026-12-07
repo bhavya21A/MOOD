@@ -185,7 +185,7 @@ function MoodUniverse(){
  const [active,setActive]=useState(0);
  const friend=moodFriends[active];
  return <section className="universe section-pad" id="universe">
-  <div className="section-kicker mono"><span>06 / THE MOOD UNIVERSE</span><span>ODD LITTLE THINGS LIVE HERE <Asterisk size={16}/></span></div>
+  <div className="section-kicker mono"><span>07 / THE MOOD UNIVERSE</span><span>ODD LITTLE THINGS LIVE HERE <Asterisk size={16}/></span></div>
   <div className="universe-heading"><h2>Meet the<br/><em>mood-makers.</em></h2><p>A tiny cast of curious characters<br/>from our very own creative corner.</p></div>
   <div className="universe-stage">
    <div className="universe-character" aria-live="polite">
@@ -232,7 +232,7 @@ function App() {
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
       <span className="header-note">INDEPENDENT CREATIVE STUDIO <i>✳</i> AVAILABLE FOR GOOD IDEAS</span>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
+        <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
@@ -284,7 +284,7 @@ function App() {
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
-        <p className="work-note mono">A FEW IMAGINARY CASE STUDIES. REAL CREATIVE ENERGY.</p>
+        <div className="case-note"><span className="mono tiny">A NOTE ON THE WORK</span><p>These are self-initiated concept projects: a way to show how we think, shape a direction and bring a visual idea into a digital experience. The briefs are imagined; the design decisions and explorations are the work.</p></div>
       </section>
 
       <section className="services section-pad" id="services">
@@ -294,8 +294,20 @@ function App() {
       </section>
 
 
+      
+      <section className="craft section-pad" id="craft">
+        <div className="section-kicker mono"><span>05 / THE CRAFT BEHIND THE COLOUR</span><span>THOUGHTFUL BY DESIGN <Asterisk size={16}/></span></div>
+        <div className="craft-heading"><h2>Playful on the<br/>outside. <em>Solid underneath.</em></h2><p>Good-looking is a start. A useful, considered experience is what makes the work hold up.</p></div>
+        <div className="craft-grid">
+          <article className="craft-card craft-ui"><span className="mono tiny">01 / EXPERIENCE</span><div className="craft-symbol">⌘</div><h3>UI + UX thinking</h3><p>Clear structure, useful journeys, readable layouts and interfaces that make sense before they try to surprise.</p><ul><li>Information architecture</li><li>Wireframes and page flows</li><li>Visual systems and responsive layouts</li></ul></article>
+          <article className="craft-card craft-build"><span className="mono tiny">02 / IMPLEMENTATION</span><div className="craft-symbol">〈/〉</div><h3>Frontend development</h3><p>Turning design into working interfaces with care for the details people feel, even when they don't notice them.</p><ul><li>React and JavaScript</li><li>HTML, CSS and component systems</li><li>Responsive behaviour and interactions</li></ul></article>
+          <article className="craft-card craft-detail"><span className="mono tiny">03 / QUALITY</span><div className="craft-symbol">✳</div><h3>Polish + performance</h3><p>Making sure the experience stays usable, quick and consistent beyond the first impressive screen.</p><ul><li>Accessibility-minded patterns</li><li>Performance and cross-device checks</li><li>Maintainable, reusable components</li></ul></article>
+        </div>
+        <div className="craft-foot"><span className="mono tiny">THE AIM</span><p>Distinctive enough to be remembered.<br/><em>Thoughtful enough to be used.</em></p></div>
+      </section>
+
       <section className="process section-pad" id="process">
-        <div className="section-kicker mono"><span>05 / THE WAY WE WANDER</span><span>OUR CREATIVE PROCESS <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>06 / THE WAY WE WANDER</span><span>OUR CREATIVE PROCESS <Asterisk size={16}/></span></div>
         <div className="process-heading"><h2>From what if<br/>to <em>what's next.</em></h2><p>No mysterious agency jargon.<br/>Just a thoughtful way to make good ideas real.</p></div>
         <div className="process-grid">{processSteps.map(step=><article className={`process-card ${step.tone}`} key={step.n}>
           <div className="process-card-top"><span className="mono tiny">{step.n} / 04</span><span className="process-mark">{step.mark}</span></div>
@@ -314,7 +326,7 @@ function App() {
 
 
       <section className="good-fit section-pad" id="good-fit">
-        <div className="section-kicker mono"><span>07 / THE RIGHT KIND OF CURIOUS</span><span>WHO WE MAKE THINGS FOR <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>08 / THE RIGHT KIND OF CURIOUS</span><span>WHO WE MAKE THINGS FOR <Asterisk size={16}/></span></div>
         <div className="fit-heading"><h2>Good ideas<br/>find <em>their people.</em></h2><p>MOOD is a creative concept for people and teams who want their next digital thing to feel a little less expected.</p></div>
         <div className="fit-grid">
           <article className="fit-card fit-business"><span className="mono tiny">FOR BUSINESSES + TEAMS</span><span className="fit-icon">↗</span><h3>Make your<br/>brand <em>feel alive.</em></h3><p>For teams shaping a new identity, refreshing a website or looking for a more distinctive way to show up.</p><a href="#contact">BRING US YOUR BIG IDEA <ArrowUpRight size={15}/></a></article>
@@ -322,7 +334,7 @@ function App() {
         </div>
       </section>
       <section className="faq section-pad" id="faq">
-        <div className="section-kicker mono"><span>08 / FAIR QUESTIONS</span><span>NO MYSTERY HERE <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>09 / FAIR QUESTIONS</span><span>NO MYSTERY HERE <Asterisk size={16}/></span></div>
         <div className="faq-layout"><div><h2>A few things<br/><em>you might wonder.</em></h2><p>Still curious? That's a good start.</p></div>
           <div className="faq-list">
             <details><summary>So, what exactly is MOOD?<Plus/></summary><p>MOOD is an experimental creative concept and digital playground. It explores how visual identity, design and frontend experiences can come together with a distinctive personality.</p></details>
@@ -335,7 +347,7 @@ function App() {
       </section>
 
       <section className="contact section-pad" id="contact">
-        <div className="section-kicker mono"><span>09 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
+        <div className="section-kicker mono"><span>10 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
         <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="#work">EXPLORE THE PLAYGROUND <ArrowUpRight/></a></div>
         <div className="contact-doodle contact-cat" aria-label="Smiling cat"><svg viewBox="0 0 220 200" role="img"><path d="M35 72 22 12 78 47Q110 31 142 47L198 12 185 75Q202 111 181 151 157 185 110 185 63 185 39 151 18 111 35 72Z" fill="#ffe45e" stroke="#241333" strokeWidth="8" strokeLinejoin="round"/><path d="M65 103q13-17 26 0M129 103q13-17 26 0" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/><path d="M101 119q9 9 18 0-9 18-18 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="3"/><path d="M110 133q-13 17-27 4m27-4q13 17 27 4" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/><path d="m35 122-25-7m27 23-26 5m174-21 25-7m-27 23 26 5" stroke="#241333" strokeWidth="5" strokeLinecap="round"/></svg></div>
       </section>
@@ -344,7 +356,7 @@ function App() {
     <footer className="footer">
       <div className="footer-main">
         <div className="footer-brand"><a href="#top" className="footer-logo">MOOD<span>®</span></a><p>A little weird.<br/>A lot creative.</p><span className="mono tiny">INDEPENDENT BY NATURE.<br/>OPTIMISTIC BY DESIGN.</span></div>
-        <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#process">Our process</a></div>
+        <div className="footer-column"><span className="mono tiny footer-label">TAKE A LOOK</span><a href="#about">The introduction</a><a href="#work">Selected experiments</a><a href="#services">What we do</a><a href="#craft">The craft behind it</a><a href="#process">Our process</a></div>
         <div className="footer-column"><span className="mono tiny footer-label">THE MOOD WORLD</span><a href="#universe">Meet the mood-makers</a><a href="#good-fit">Who it's for</a><a href="#faq">Frequently asked</a><a href="#contact">Start a conversation</a></div>
         <div className="footer-note"><span className="mono tiny footer-label">A SMALL REMINDER</span><p>Good ideas don't have to look like everything else.</p><a className="footer-contact-link" href="#contact">GOT SOMETHING IN MIND? <ArrowUpRight size={15}/></a></div>
       </div>
