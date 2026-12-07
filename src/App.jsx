@@ -315,7 +315,7 @@ function App() {
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
         <a href="#about" onClick={closeMenu}>ABOUT</a><a href="#work" onClick={closeMenu}>WORK</a><a href="#services" onClick={closeMenu}>CAPABILITIES</a><a href="#craft" onClick={closeMenu}>THE CRAFT</a><a href="#toolkit" onClick={closeMenu}>TOOLKIT</a><a href="#process" onClick={closeMenu}>PROCESS</a><a href="#universe" onClick={closeMenu}>UNIVERSE</a><a href="#faq" onClick={closeMenu}>FAQ</a><a href="#contact" onClick={closeMenu}>SAY HELLO <ArrowUpRight size={13}/></a>
       </nav>
-      <button className="creator-entry" onClick={()=>{setAuthMode('signin');setSignInOpen(true)}}>CREATOR SPACE <ArrowUpRight size={14}/></button>
+      <button className="creator-entry" onClick={()=>{setAuthMode('signin');setSignInOpen(true)}}><span className="creator-entry-label">CREATOR SPACE</span><span className="creator-entry-signin">SIGN IN</span><ArrowUpRight size={14}/></button>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
 
