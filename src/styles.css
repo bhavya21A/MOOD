@@ -659,3 +659,92 @@
 .balloon-creature svg path[stroke^="url(#shine"]{stroke-width:5!important;opacity:1!important}
 .balloon-creature svg circle[fill^="url(#latex"]{stroke:rgba(255,255,255,.38);stroke-width:1.4}
 @media(prefers-reduced-motion:reduce){.hero-monster{animation:none!important}}
+
+
+/* NEXT PASS — give the rest of MOOD a little monster-world personality */
+.floating-balloon-layer .fixed-balloon-left{
+  width:clamp(142px,12vw,174px)!important;
+  left:.2%!important;
+}
+@media(max-width:900px){
+  .floating-balloon-layer .fixed-balloon-left{width:108px!important}
+}
+@media(max-width:650px){
+  .floating-balloon-layer .fixed-balloon-left{width:82px!important}
+}
+
+/* Project cards feel like little doors into different creative worlds */
+.project-card .project-art{
+  border-radius:2px;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;
+}
+.project-card:hover .project-art,
+.project-card:focus-within .project-art{
+  transform:translateY(-7px) rotate(-.45deg);
+  box-shadow:0 20px 34px rgba(36,19,51,.13);
+}
+.project-card:nth-child(2):hover .project-art,
+.project-card:nth-child(2):focus-within .project-art{transform:translateY(-7px) rotate(.45deg)}
+.project-card .project-open{
+  transition:transform .35s ease,background .35s ease;
+}
+.project-card:hover .project-open,
+.project-card:focus-within .project-open{
+  transform:rotate(45deg) scale(1.08);
+  background:#b8f34a;
+}
+.project-card .project-shape{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover .project-shape{transform:rotate(28deg) scale(1.12)}
+
+/* Service list: editorial rows with a small glowing monster-signal */
+.service-item{
+  position:relative;
+  transition:background .3s ease,padding .3s ease;
+}
+.service-item summary{
+  cursor:pointer;
+  transition:padding .3s ease;
+}
+.service-item summary:focus-visible{
+  outline:2px solid #7652ff;
+  outline-offset:5px;
+}
+.service-item[open]{
+  background:rgba(255,255,255,.07);
+}
+.service-item[open] summary{padding-left:12px;padding-right:12px}
+.service-item[open] .service-plus{
+  color:#b8f34a;
+  transform:rotate(45deg);
+}
+.service-plus{transition:transform .35s ease,color .35s ease}
+.service-item>p{
+  max-width:58ch;
+  padding:0 12px 18px 48px;
+  animation:service-reveal .35s ease both;
+}
+@keyframes service-reveal{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Contact area: a soft portal glow behind the existing cat illustration */
+.contact{isolation:isolate}
+.contact:before{
+  content:"";
+  position:absolute;
+  width:clamp(220px,32vw,440px);
+  aspect-ratio:1;
+  right:3%;
+  top:12%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(184,243,74,.18),rgba(118,82,255,.12) 48%,transparent 70%);
+  filter:blur(12px);
+  z-index:-1;
+  pointer-events:none;
+}
+.contact-cat{filter:drop-shadow(0 15px 12px rgba(36,19,51,.13))}
+@media(prefers-reduced-motion:reduce){
+ .project-card .project-art,.project-card .project-open,.project-card .project-shape{transition:none!important}
+ .service-item>p{animation:none!important}
+}
