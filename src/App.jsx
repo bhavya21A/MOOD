@@ -136,6 +136,11 @@ function App() {
   }, []);
   const closeMenu = () => setMenuOpen(false);
   return <div className="site-shell">
+    <div className="floating-balloon-layer" aria-label="Floating balloon decorations">
+      <BalloonCreature type="flower" color="pink" className="fixed-balloon fixed-balloon-left" label="Pop the pink balloon flower"/>
+      <BalloonCreature type="giraffe" color="yellow" className="fixed-balloon fixed-balloon-right" label="Pop the yellow balloon giraffe"/>
+      <BalloonCreature type="dog" color="lilac" className="fixed-balloon fixed-balloon-low" label="Pop the lilac balloon dog"/>
+    </div>
     <div className="grain" /><svg className="effect-defs" aria-hidden="true" focusable="false"><filter id="mood-liquid" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012 .025" numOctaves="2" seed="8" result="warp"><animate attributeName="baseFrequency" dur="8s" values=".012 .025;.025 .012;.012 .025" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" scale="18"/></filter></svg>
     <header className={scrolled ? 'header header-scrolled' : 'header'}>
       <a href="#top" className="wordmark" onClick={closeMenu}>MOOD<span>®</span></a>
@@ -171,7 +176,6 @@ function App() {
           <div className="intro-heading"><span className="scribble">HELLO THERE!</span><h2>Not your<br/>usual <em>creative</em><br/>company.</h2></div>
           <div className="intro-copy"><p className="intro-lead">We're here for the <span>what ifs</span>, the why nots and the ideas that make you stop mid-scroll.</p><p>MOOD is an experimental creative studio mixing strategy, design and a healthy amount of curiosity. We like our thinking thoughtful, our visuals a little unexpected and our collaborations full of good energy.</p><a className="text-link" href="#contact">A LITTLE MORE ABOUT US <ArrowUpRight size={16}/></a></div>
         </div>
-        <BalloonCreature type="flower" color="pink" className="page-balloon page-balloon-left" label="Pop the pink balloon flower"/>
         <div className="intro-decoration"><span className="doodle-flower">✿</span><span className="doodle-caption mono">GROW WILD / STAY CURIOUS</span></div>
       </section>
 
@@ -191,7 +195,6 @@ function App() {
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
-        <BalloonCreature type="giraffe" color="yellow" className="page-balloon page-balloon-right" label="Pop the yellow balloon giraffe"/>
         <p className="work-note mono">A FEW IMAGINARY CASE STUDIES. REAL CREATIVE ENERGY.</p>
       </section>
 
@@ -199,7 +202,6 @@ function App() {
         <div className="section-kicker mono"><span>04 / THE GOOD STUFF</span><span>WHAT WE BRING TO THE TABLE <Asterisk size={16}/></span></div>
         <div className="services-top"><h2>Many hats.<br/><em>One mood.</em></h2><div className="services-aside"><span className="services-flower">✳</span><p>Big-picture thinkers.<br/>Detail-obsessed makers.<br/>Professional idea people.</p></div></div>
         <div className="service-list">{services.map(([n, title, desc]) => <details className="service-item" key={n}><summary><span className="mono tiny">{n}</span><h3>{title}</h3><span className="service-plus"><Plus/></span></summary><p>{desc}</p></details>)}</div>
-        <BalloonCreature type="sword" color="aqua" className="page-balloon page-balloon-low" label="Pop the aqua balloon twist"/>
       </section>
 
       <section className="manifesto">
