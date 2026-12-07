@@ -535,3 +535,39 @@
 @media(prefers-reduced-motion:reduce){
  .project-card .slime-cap:before{animation:none!important}
 }
+
+
+/* Connected slime artwork — one continuous glossy silhouette */
+.project-card .slime-drip-layer{
+  position:absolute!important;inset:0 0 auto!important;height:190px!important;
+  z-index:5!important;display:block!important;overflow:hidden!important;
+  pointer-events:none!important;opacity:0!important;
+  transition:opacity .22s ease!important;
+}
+.project-card .slime-artwork{
+  display:block!important;position:absolute!important;left:0!important;top:-1px!important;
+  width:100%!important;height:178px!important;object-fit:fill!important;
+  transform-origin:top center!important;
+  filter:drop-shadow(0 8px 8px rgba(76,105,0,.2));
+}
+.project-card:hover .slime-drip-layer,
+.project-card:focus-within .slime-drip-layer,
+.project-card:active .slime-drip-layer{opacity:1!important}
+.project-card:hover .slime-artwork,
+.project-card:focus-within .slime-artwork,
+.project-card:active .slime-artwork{
+  animation:slime-artwork-wobble 3.2s ease-in-out infinite;
+}
+@keyframes slime-artwork-wobble{
+  0%,100%{transform:scaleY(.98) translateY(0)}
+  45%{transform:scaleY(1.035) translateY(2px)}
+  72%{transform:scaleY(1) translateY(-1px)}
+}
+.project-sky{background:#b9c8ff!important}
+.project-card:nth-child(2) .project-visual{color:#39345f!important}
+@media(hover:none){
+  .project-card:active .slime-drip-layer{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card .slime-artwork{animation:none!important}
+}
