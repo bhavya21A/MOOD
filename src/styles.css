@@ -748,3 +748,63 @@
  .project-card .project-art,.project-card .project-open,.project-card .project-shape{transition:none!important}
  .service-item>p{animation:none!important}
 }
+
+
+/* THE MOOD FIELD GUIDE — a closed hardcover that opens into a real two-page spread */
+.brochure-scene{min-height:590px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:42px 0 0;perspective:1800px}
+.fieldbook-scene{width:100%;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;perspective:1800px}
+.fieldbook-shadow{position:absolute;bottom:48px;width:min(850px,82vw);height:38px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(24px);transition:all .6s ease}
+.fieldbook-closed{width:min(420px,68vw);height:310px;position:relative;z-index:2;border:0;border-radius:5px 12px 12px 5px;background:linear-gradient(135deg,#8c6bff 0%,#7652ff 52%,#5131c5 100%);color:#fff8e9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;cursor:pointer;text-align:center;box-shadow:inset 8px 0 0 rgba(36,19,51,.22),inset 12px 0 0 rgba(255,255,255,.1),12px 16px 0 #3d278f,18px 24px 35px rgba(0,0,0,.28);transform:rotate(-2deg);transition:transform .45s ease,box-shadow .45s ease}
+.fieldbook-closed:hover{transform:rotate(0) translateY(-8px);box-shadow:inset 8px 0 0 rgba(36,19,51,.22),inset 12px 0 0 rgba(255,255,255,.1),12px 16px 0 #3d278f,18px 30px 42px rgba(0,0,0,.32)}
+.fieldbook-cover-kicker,.fieldbook-cover-line{font:9px 'DM Mono';letter-spacing:.16em}
+.fieldbook-cover-title{font-size:clamp(65px,10vw,105px);font-weight:900;letter-spacing:-.12em;line-height:.9}
+.fieldbook-cover-title em{font:14px 'DM Mono';vertical-align:top;letter-spacing:0}
+.fieldbook-cover-art{font-size:66px;color:#d6ff00;line-height:1;animation:spin 24s linear infinite}
+.fieldbook-open-prompt{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,248,233,.65);border-radius:40px;padding:10px 16px;font:9px 'DM Mono';letter-spacing:.1em;margin-top:4px}
+.fieldbook-cover-spine{position:absolute;left:0;top:0;bottom:0;width:17px;background:linear-gradient(90deg,rgba(22,10,70,.42),rgba(255,255,255,.12),transparent);border-radius:5px 0 0 5px}
+.fieldbook-spread{width:min(920px,90vw);height:390px;display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:2;transform-style:preserve-3d;filter:drop-shadow(0 18px 16px rgba(0,0,0,.22));animation:book-open-in .65s cubic-bezier(.2,.7,.2,1) both}
+.fieldbook-spread:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);z-index:4;background:linear-gradient(90deg,rgba(36,19,51,.13),rgba(255,255,255,.6) 48%,rgba(36,19,51,.18));pointer-events:none}
+.fieldbook-page{min-width:0;position:relative;overflow:hidden;padding:30px 36px 34px;display:flex;flex-direction:column;justify-content:space-between;color:#241333;box-shadow:inset 0 0 22px rgba(36,19,51,.045)}
+.fieldbook-page-left{border-radius:5px 0 0 5px;transform-origin:right center;background:#fff8e9}
+.fieldbook-page-right{border-radius:0 5px 5px 0;transform-origin:left center;background:#f4e8d7}
+.fieldbook-page h3{font-size:clamp(32px,4.4vw,58px);line-height:.9;letter-spacing:-.075em;margin:8px 0;position:relative;z-index:1}
+.fieldbook-page h3 em{font-family:'Playfair Display',serif;color:#7652ff}
+.fieldbook-page p{font-size:12px;line-height:1.65;max-width:300px;margin:0;position:relative;z-index:1}
+.fieldbook-page-art{position:absolute;right:9%;top:14%;font-size:clamp(65px,9vw,110px);color:rgba(118,82,255,.25);font-family:Georgia;animation:spin 35s linear infinite}
+.fieldbook-page-number{position:absolute;bottom:18px;right:22px;opacity:.55}
+.book-lilac{background:#e4d9ff}.book-lime{background:#d6ff00}.book-coral{background:#ff7068}.book-paper{background:#fff8e9}.book-aqua{background:#b9eee3}.book-pink{background:#ffb7dc}.book-cover-back{background:#7652ff;color:#fff8e9}
+.fieldbook-controls{display:flex;align-items:center;gap:14px;margin-top:26px;z-index:3}
+.fieldbook-controls button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,248,233,.7);background:transparent;color:#fff8e9;display:grid;place-items:center;cursor:pointer;transition:background .25s,transform .25s}
+.fieldbook-controls button:hover:not(:disabled){background:#7652ff;transform:translateY(-3px)}
+.fieldbook-controls button:disabled{opacity:.25;cursor:not-allowed}
+.fieldbook-controls .fieldbook-prev-icon{transform:rotate(180deg)}
+.fieldbook-controls .fieldbook-close{width:auto;border-radius:30px;display:flex;gap:7px;padding:0 13px;font:9px 'DM Mono';letter-spacing:.08em}
+.fieldbook-hint{font:10px 'DM Mono';letter-spacing:.06em;text-align:center;margin-top:18px;opacity:.82}
+.fieldbook-hint .hint-dot{background:#d6ff00}
+.fieldbook-open .fieldbook-shadow{width:min(990px,94vw);height:48px;bottom:72px}
+@keyframes book-open-in{from{opacity:0;transform:rotateX(9deg) scale(.92) translateY(14px)}to{opacity:1;transform:rotateX(0) scale(1) translateY(0)}}
+.fieldbook-spread.turn-next{animation:book-page-next .48s ease both}
+.fieldbook-spread.turn-prev{animation:book-page-prev .48s ease both}
+@keyframes book-page-next{from{opacity:.6;transform:rotateY(-9deg) translateX(12px)}to{opacity:1;transform:rotateY(0) translateX(0)}}
+@keyframes book-page-prev{from{opacity:.6;transform:rotateY(9deg) translateX(-12px)}to{opacity:1;transform:rotateY(0) translateX(0)}}
+@media(max-width:900px){.fieldbook-spread{height:340px;width:94vw}.fieldbook-page{padding:25px}.fieldbook-page h3{font-size:clamp(29px,5vw,48px)}}
+@media(max-width:650px){
+ .brochure-scene{min-height:500px;padding-top:24px}
+ .fieldbook-scene{min-height:410px}
+ .fieldbook-closed{width:78vw;height:245px}
+ .fieldbook-cover-title{font-size:68px}
+ .fieldbook-cover-art{font-size:48px}
+ .fieldbook-cover-kicker,.fieldbook-cover-line{font-size:7px}
+ .fieldbook-spread{width:96vw;height:300px}
+ .fieldbook-page{padding:17px 15px 28px}
+ .fieldbook-page h3{font-size:clamp(25px,7vw,36px)}
+ .fieldbook-page p{font-size:9px;line-height:1.45}
+ .fieldbook-page .tiny{font-size:7px}
+ .fieldbook-page-art{font-size:54px;right:5%;top:18%}
+ .fieldbook-page-number{bottom:10px;right:12px}
+ .fieldbook-controls{gap:9px;margin-top:18px}
+ .fieldbook-controls button{width:34px;height:34px}
+ .fieldbook-controls .fieldbook-close{padding:0 10px;font-size:8px}
+ .fieldbook-hint{font-size:8px;padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){.fieldbook-closed,.fieldbook-cover-art,.fieldbook-page-art,.fieldbook-spread{animation:none!important;transition:none!important}}
