@@ -159,6 +159,7 @@ function App() {
           <h1 className="hero-title"><span className="title-line">MAKE SOME</span><span className="title-line title-second"><em>MOOD</em><span className="registered">®</span><span className="title-period">.</span></span></h1>
         </div>
         <div className="hero-sticker"><span>IDEAS</span><strong>WITH<br/>FEELING</strong><i>↘</i></div>
+        <div className="hero-cat" aria-hidden="true"><svg viewBox="0 0 120 112"><path d="M20 42 15 9 43 27Q60 20 77 27L105 9 100 44Q110 62 98 83 84 104 60 104 35 104 21 83 9 63 20 42Z" fill="#fff8e9" stroke="#241333" strokeWidth="5" strokeLinejoin="round"/><path d="M31 58q9-10 18 0M72 58q9-10 18 0" fill="none" stroke="#241333" strokeWidth="4" strokeLinecap="round"/><path d="M54 70q6 6 12 0-6 12-12 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="2"/><path d="M60 80q-7 11-15 3M60 80q7 11 15 3" fill="none" stroke="#241333" strokeWidth="3" strokeLinecap="round"/><path d="m18 70-13-3m15 12-14 3m94-12 13-3m-15 12 14 3" stroke="#241333" strokeWidth="2.5" strokeLinecap="round"/></svg><span>purr-fectly<br/>unexpected</span></div>
         <div className="hero-bottom">
           <p>We turn curious thoughts into<br/><em>things worth feeling.</em></p>
           <a className="round-link" href="#about"><ArrowDown size={20}/><span>SCROLL A LITTLE</span></a>
@@ -191,7 +192,7 @@ function App() {
         <div className="work-heading"><h2>Made with<br/><em>intention.</em></h2><p>A peek at the kind of<br/>things we love making.</p></div>
         <div className="project-grid">{projects.map((project, i) => <article className="project-card" key={project.n}>
           <a className={`project-art ${project.tone}`} href="#contact" aria-label={`Discuss a project like ${project.name}`}>
-            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
+            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><div className="liquid-drips" aria-hidden="true"><i/><i/><i/><i/><i/></div><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
           </a>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
         </article>)}</div>
@@ -213,7 +214,7 @@ function App() {
       <section className="contact section-pad" id="contact">
         <div className="section-kicker mono"><span>05 / YOUR TURN</span><span>DON'T BE A STRANGER <Asterisk size={16}/></span></div>
         <div className="contact-content"><span className="contact-eyebrow mono">GOT A FEELING ABOUT SOMETHING?</span><h2>Let's make<br/><em>some noise.</em></h2><a className="contact-button" href="mailto:hello@mood.studio">TELL US EVERYTHING <ArrowUpRight/></a></div>
-        <div className="contact-doodle">☺</div>
+        <div className="contact-doodle contact-cat" aria-label="Smiling cat"><svg viewBox="0 0 220 200" role="img"><path d="M35 72 22 12 78 47Q110 31 142 47L198 12 185 75Q202 111 181 151 157 185 110 185 63 185 39 151 18 111 35 72Z" fill="#ffe45e" stroke="#241333" strokeWidth="8" strokeLinejoin="round"/><path d="M65 103q13-17 26 0M129 103q13-17 26 0" fill="none" stroke="#241333" strokeWidth="7" strokeLinecap="round"/><path d="M101 119q9 9 18 0-9 18-18 0Z" fill="#ff5b5b" stroke="#241333" strokeWidth="3"/><path d="M110 133q-13 17-27 4m27-4q13 17 27 4" fill="none" stroke="#241333" strokeWidth="6" strokeLinecap="round"/><path d="m35 122-25-7m27 23-26 5m174-21 25-7m-27 23 26 5" stroke="#241333" strokeWidth="5" strokeLinecap="round"/></svg></div>
       </section>
     </main>
 
