@@ -1053,51 +1053,6 @@
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none}.reading-progress span{transition:none}}
 
 
-/* Restore the earlier fold-out brochure interaction */
-.brochure-scene{min-height:530px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1500px;position:relative;padding:30px 0 0}
-.brochure{width:min(760px,88vw);height:410px;position:relative;display:flex;transform-style:preserve-3d;filter:drop-shadow(0 24px 22px rgba(34,27,49,.17))}
-.brochure-panel{width:50%;height:100%;padding:34px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.brochure-left{background:#fff8e9;color:#241333;transform-origin:right center;transform:rotateY(0);transition:transform 1s cubic-bezier(.2,.75,.2,1);z-index:2}
-.brochure-left.visible{transform:rotateY(-4deg)}
-.brochure-left-art{font-size:130px;line-height:1;text-align:center;color:#7652ff;animation:spin 30s linear infinite}
-.brochure-left p{font-size:18px;max-width:220px;line-height:1.2;font-weight:600}
-.brochure-main{background:#ffe45e;color:#241333;transition:background .4s}
-.brochure-main h3{font-size:clamp(35px,5vw,58px);line-height:.9;letter-spacing:-.07em;margin:15px 0}
-.brochure-main h3 em{font-family:'Playfair Display',serif;color:#7652ff}
-.brochure-main p{font-size:12px;line-height:1.6;max-width:230px}
-.brochure-inside-lilac{background:#ffb7dc}.brochure-inside-green{background:#b8f2e6}.brochure-back{background:#ff5b5b}
-.brochure-stamp{position:absolute;right:27px;top:24px;border:1px solid currentColor;border-radius:50%;width:48px;height:48px;text-align:center;padding-top:7px;font:18px Georgia;line-height:.9;transform:rotate(12deg)}
-.brochure-controls{display:flex;justify-content:space-between;align-items:center}
-.brochure-controls button{width:37px;height:37px;border-radius:50%;border:1px solid currentColor;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .25s,background .25s}
-.brochure-controls button:hover{transform:rotate(45deg);background:rgba(255,255,255,.35)}
-.brochure-flap{position:absolute;inset:0 0 0 50%;width:50%;z-index:5;border:0;background:#d6ff00;color:#241333;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.75,.2,1);backface-visibility:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-shadow:inset 1px 0 rgba(85,70,56,.15)}
-.brochure-flap:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 12%);pointer-events:none}
-.brochure-flap strong{font-size:clamp(45px,7vw,80px);letter-spacing:-.12em}
-.brochure-flap strong span{font:12px 'DM Mono';vertical-align:top;letter-spacing:0}
-.flap-star{font-size:50px;color:#7652ff;animation:spin 22s linear infinite}
-.flap-bottom{font:8px 'DM Mono';letter-spacing:.08em;text-align:center}
-.brochure-scene.is-open .brochure-flap{transform:rotateY(-178deg)}
-.brochure-hint{font:10px 'DM Mono';letter-spacing:.06em;text-align:center;margin-top:12px;opacity:.85}
-.brochure-hint .hint-dot{display:inline-block;width:6px;height:6px;background:#ffe45e;border-radius:50%;margin-right:7px}
-@media(max-width:900px){.brochure{height:360px;width:94vw}.brochure-panel{padding:24px}}
-@media(max-width:650px){
- .brochure-scene{min-height:420px;padding-top:20px}
- .brochure{width:100%;height:280px}
- .brochure-panel{padding:15px}
- .brochure-left p{font-size:13px}
- .brochure-left-art{font-size:80px}
- .brochure-main h3{font-size:clamp(27px,7vw,40px)}
- .brochure-main p{font-size:9px}
- .brochure-stamp{width:32px;height:32px;font-size:13px;padding-top:5px;right:10px;top:10px}
- .brochure-flap strong{font-size:45px}
- .brochure-flap{gap:13px}
- .flap-star{font-size:35px}
- .flap-bottom{font-size:6px}
- .brochure-foot{font-size:8px}
-}
-@media(prefers-reduced-motion:reduce){.brochure-left,.brochure-flap,.flap-star{animation:none!important;transition:none!important}}
-
-
 /* FOOTER REFINEMENT — aligned columns, readable wrapping, no clipped copy */
 .footer{display:block;min-height:0;padding:clamp(42px,6vw,76px) clamp(22px,7vw,96px) 24px;overflow:hidden}
 .footer-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.15fr);align-items:start;gap:clamp(22px,4vw,58px);padding:0 0 54px}
