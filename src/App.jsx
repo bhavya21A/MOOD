@@ -2,9 +2,9 @@ import React, { useEffect, useState, useId, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Asterisk, Plus, X, Menu, Sparkles } from 'lucide-react';
 
 const projects = [
-  { n: '01', name: 'Soft rebellion', type: 'IDENTITY / ART DIRECTION', year: '2025', tone: 'project-lilac', shape: '✳', desc: 'A little louder. A lot more human.', visual: 'SR' },
-  { n: '02', name: 'Good things grow', type: 'CAMPAIGN / DIGITAL', year: '2025', tone: 'project-sky', shape: '✿', desc: 'Making room for a brighter kind of everyday.', visual: 'grow' },
-  { n: '03', name: 'Off the menu', type: 'STRATEGY / EXPERIENCE', year: '2024', tone: 'project-peach', shape: '◒', desc: 'A fresh take on doing things differently.', visual: 'OTM' }
+  { n: '01', name: 'Soft rebellion', type: 'IDENTITY / ART DIRECTION', year: '2025', tone: 'project-lilac', shape: '✳', desc: 'A little louder. A lot more human.', visual: 'SR', brief: 'Create a visual identity for a modern community brand that wants to feel expressive without becoming inaccessible.', direction: 'Build a confident, human identity around expressive type, a flexible graphic mark and a colour system that can shift between bold and warm.', deliverables: ['Brand personality and positioning', 'Logo and visual identity direction', 'Colour and typography system', 'Sample social and digital applications'], focus: 'Making a distinctive identity feel coherent across every touchpoint.' },
+  { n: '02', name: 'Good things grow', type: 'CAMPAIGN / DIGITAL', year: '2025', tone: 'project-sky', shape: '✿', desc: 'Making room for a brighter kind of everyday.', visual: 'grow', brief: 'Imagine a feel-good lifestyle campaign that needs to turn a simple positive message into a recognisable digital moment.', direction: 'Use optimistic art direction, organic shapes and modular layouts to make campaign content feel lively, consistent and easy to adapt.', deliverables: ['Campaign concept and message hierarchy', 'Art direction and graphic language', 'Responsive landing-page concept', 'Social content layout directions'], focus: 'Translating one central idea into a family of connected digital assets.' },
+  { n: '03', name: 'Off the menu', type: 'STRATEGY / EXPERIENCE', year: '2024', tone: 'project-peach', shape: '◒', desc: 'A fresh take on doing things differently.', visual: 'OTM', brief: 'Explore how a food and culture concept could make discovery feel more personal than browsing a standard menu.', direction: 'Reframe the experience around moods and cravings, with clear navigation, playful copy and a visual system that supports quick decisions.', deliverables: ['Experience concept and user journey', 'Content structure and navigation', 'Interface direction and key screens', 'Interaction and responsive behaviour notes'], focus: 'Pairing a playful concept with a practical, easy-to-use experience.' }
 ];
 
 const services = [
@@ -279,10 +279,22 @@ function App() {
         <div className="section-kicker mono"><span>03 / A FEW GOOD THINGS</span><span>SELECTED EXPERIMENTS <Asterisk size={16}/></span></div>
         <div className="work-heading"><h2>Made with<br/><em>intention.</em></h2><p>A peek at the kind of<br/>things we love making.</p></div>
         <div className="project-grid">{projects.map((project, i) => <article className="project-card" key={project.n}>
-          <a className={`project-art ${project.tone}`} href="#contact" aria-label={`Discuss a project like ${project.name}`}>
-            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><div className="slime-drip-layer" aria-hidden="true"><img className="slime-artwork" src="/slime-drip.svg" alt=""/></div><DitherBurst/><span className="project-open"><ArrowUpRight/></span>
-          </a>
+          <div className={`project-art ${project.tone}`} aria-label={`${project.name} concept artwork`}>
+            <span className="project-number mono">{project.n} / 03</span><span className="project-shape">{project.shape}</span><span className={`project-visual project-visual-${i}`}>{project.visual}</span><div className="slime-drip-layer" aria-hidden="true"><img className="slime-artwork" src="/slime-drip.svg" alt=""/></div><DitherBurst/><span className="project-open" aria-hidden="true"><ArrowUpRight/></span>
+          </div>
           <div className="project-meta"><div><span className="mono tiny">{project.type}</span><h3>{project.name}</h3><p>{project.desc}</p></div><span className="mono tiny">{project.year}</span></div>
+          <details className="case-study">
+            <summary><span className="mono tiny">EXPLORE THE CONCEPT</span><span className="case-study-toggle">+</span></summary>
+            <div className="case-study-body">
+              <div className="case-study-intro"><span className="mono tiny">THE BRIEF</span><p>{project.brief}</p></div>
+              <div className="case-study-columns">
+                <div><span className="mono tiny">CREATIVE DIRECTION</span><p>{project.direction}</p></div>
+                <div><span className="mono tiny">WHAT IT INCLUDES</span><ul>{project.deliverables.map(item=><li key={item}>{item}</li>)}</ul></div>
+              </div>
+              <div className="case-study-focus"><span className="mono tiny">THE DESIGN FOCUS</span><p>{project.focus}</p></div>
+              <span className="case-study-disclaimer">SELF-INITIATED CONCEPT · NOT A COMMISSIONED CLIENT PROJECT</span>
+            </div>
+          </details>
         </article>)}</div>
         <div className="case-note"><span className="mono tiny">A NOTE ON THE WORK</span><p>These are self-initiated concept projects: a way to show how we think, shape a direction and bring a visual idea into a digital experience. The briefs are imagined; the design decisions and explorations are the work.</p></div>
       </section>
